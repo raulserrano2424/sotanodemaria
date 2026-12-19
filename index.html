@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Sótano de María · Juegos</title>
+<meta name="claude:search" content="App de juegos para quedadas de El Sótano de María. Incluye A la de tres, un impostor con preguntas en el que todos reciben la misma pregunta sobre la gente de la mesa menos uno, y a la de tres todos señalan a alguien. Se pasa el móvil, se señala a la vez y se vota quién tenía la pregunta distinta. Estética granate y dorada con una bombilla. Party game, juego para quedadas y previas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4a0f1a;--bg2:#5e1422;--card:#6d1a2a;--gold:#e0b24f;--gold2:#f6d68a;--ink:#fbf1e1;--mute:#e7cfc0;--bad:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+html{background:radial-gradient(70% 45% at 50% 10%,rgba(255,196,110,.30),rgba(255,170,80,.08) 60%,transparent 75%) fixed,radial-gradient(120% 90% at 50% 30%,transparent 35%,rgba(12,2,5,.82) 100%) fixed,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2256%22%3E%3Crect%20width%3D%22120%22%20height%3D%2256%22%20fill%3D%22%232a070d%22/%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2257%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%235e1522%22/%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2257%22%20height%3D%223%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.05%22/%3E%3Crect%20x%3D%2261.5%22%20y%3D%221.5%22%20width%3D%2257%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%23681a27%22/%3E%3Crect%20x%3D%2261.5%22%20y%3D%221.5%22%20width%3D%2257%22%20height%3D%223%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.05%22/%3E%3Crect%20x%3D%22-28.5%22%20y%3D%2229.5%22%20width%3D%2257%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%23561220%22/%3E%3Crect%20x%3D%22-28.5%22%20y%3D%2229.5%22%20width%3D%2257%22%20height%3D%223%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.05%22/%3E%3Crect%20x%3D%2231.5%22%20y%3D%2229.5%22%20width%3D%2257%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%236f1d2b%22/%3E%3Crect%20x%3D%2231.5%22%20y%3D%2229.5%22%20width%3D%2257%22%20height%3D%223%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.05%22/%3E%3Crect%20x%3D%2291.5%22%20y%3D%2229.5%22%20width%3D%2257%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%235a1320%22/%3E%3Crect%20x%3D%2291.5%22%20y%3D%2229.5%22%20width%3D%2257%22%20height%3D%223%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.05%22/%3E%3C/svg%3E") 0 0/120px 56px fixed,#3a0b14;min-height:100%}html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-family:Fraunces,Georgia,serif;font-weight:900;line-height:1.05;margin:0}
+h1 em{font-style:normal;color:var(--gold)}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:520px;margin:0 auto;min-height:100%;padding:20px 18px 32px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;color:var(--gold2);font-weight:800;font-size:14px}
+.top .mini{width:auto;height:34px;flex:none}
+.screen{flex:1;display:flex;flex-direction:column;gap:18px;padding-top:18px}
+.hero{display:grid;place-items:center;padding:10px 0 4px}
+.hero img{width:auto;height:min(40vw,175px)}
+h1{font-size:clamp(40px,12vw,56px);color:var(--gold2);text-align:center}
+h2{font-size:clamp(28px,8vw,36px);color:var(--gold2)}
+p{margin:0}
+.lead{color:var(--mute);text-align:center}
+.btn{appearance:none;border:0;border-radius:16px;min-height:56px;padding:14px 20px;background:var(--gold);color:#3a0b14;font-weight:800;font-size:18px;cursor:pointer;width:100%;box-shadow:0 4px 0 #a9792a}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a9792a}
+.btn.ghost{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 2px var(--gold)}
+.btn:disabled{opacity:.4}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.spacer{flex:1}
+.card{background:rgba(42,7,13,.82);backdrop-filter:blur(2px);border-radius:20px;padding:18px;box-shadow:inset 0 0 0 1px rgba(246,214,138,.18)}
+.row{display:flex;gap:10px}
+input[type=text]{flex:1;min-height:52px;border-radius:14px;border:2px solid rgba(246,214,138,.35);background:#3a0b14;color:var(--ink);padding:0 14px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;background:#3a0b14;border-radius:999px;padding:8px 8px 8px 14px;font-weight:600}
+.chip button{border:0;background:var(--bg2);color:var(--gold2);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(246,214,138,.15)}
+.opt:first-child{border-top:0}
+.opt small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.sw{position:relative;width:56px;height:32px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:99px;background:#3a0b14;box-shadow:inset 0 0 0 2px rgba(246,214,138,.35);transition:.2s}
+.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--mute);transition:.2s}
+.sw input:checked+span{background:var(--gold)}
+.sw input:checked+span::after{left:28px;background:#3a0b14}
+.sw input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:3px}
+.hint{color:var(--mute);font-size:14px;text-align:center}
+.who{font-size:clamp(34px,10vw,48px);color:var(--ink);text-align:center}
+.q{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,7.5vw,34px);line-height:1.15;text-align:center}
+.q small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--gold2);margin-bottom:10px;letter-spacing:.02em}
+.count{font-size:min(55vw,260px);text-align:center;color:var(--gold2);animation:pop .9s ease-out both}
+@keyframes pop{0%{transform:scale(.4);opacity:0}30%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.point{font-size:clamp(48px,15vw,72px);text-align:center;color:var(--ink);animation:pop .6s ease-out both}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.list button{min-height:56px;border-radius:14px;border:0;background:var(--card);color:var(--ink);font-weight:800;font-size:17px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(246,214,138,.25)}
+.list button:active{background:var(--gold);color:#3a0b14}
+.verdict{text-align:center;display:grid;gap:10px}
+.drink{background:#3a0b14;border-radius:14px;padding:12px 14px;color:var(--gold2);font-weight:800;text-align:center}
+.av{display:inline-block;width:44px;height:44px;flex:none;line-height:0}
+.av svg{width:100%;height:100%}
+.av.l{width:150px;height:150px}
+.av.m{width:84px;height:84px}
+.chip{padding:4px 8px 4px 4px}
+.chip .pick{border:0;background:none;padding:0;width:auto;height:auto;cursor:pointer;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grid .av{width:100%;height:auto;aspect-ratio:1}
+.grid button{border:0;background:var(--card);padding:8px 4px 6px;border-radius:16px;cursor:pointer;color:var(--ink);font-weight:600;font-size:13px;display:grid;justify-items:center;gap:4px;box-shadow:inset 0 0 0 2px rgba(246,214,138,.15)}
+.grid button .av{width:100%;height:auto;aspect-ratio:1}
+.grid button.on{background:var(--gold);color:#3a0b14}
+.grid button.taken{opacity:.3;cursor:default}
+.center{display:grid;justify-items:center;gap:8px}
+.list button{display:flex;align-items:center;gap:10px;padding:8px 10px;text-align:left}
+.games{display:grid;gap:26px;padding-top:14px}
+.game{position:relative;z-index:1;display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:0;border-radius:3px;padding:18px 16px 16px;background:linear-gradient(180deg,#f7ecd4,#efdfbf);color:#3a0b14;cursor:pointer;box-shadow:0 10px 18px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.2);transform:rotate(-1.2deg);transition:transform .15s}
+.games>*:nth-child(2n) .game,.games>.game:nth-child(2n){transform:rotate(1deg)}
+.game:active{transform:rotate(0) scale(.98)}
+.game::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(240,225,190,.55);box-shadow:0 1px 2px rgba(0,0,0,.2);transform:rotate(-3deg)}
+.game .ic{flex:none;width:64px;height:64px;border-radius:12px;background:#6d1a2a;color:var(--gold2);display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:34px}
+.game b{display:block;font-family:Fraunces,Georgia,serif;font-size:23px;font-weight:900;color:#6d1a2a}
+.game span{color:#5a3a30;font-size:15px;line-height:1.35}
+.game{text-decoration:none}
+.peek{position:relative}
+.peek>.av{position:absolute;z-index:0;top:-40px;width:70px;height:70px;animation:peek 6s ease-in-out infinite}
+.peek.r>.av{right:18px}.peek.l>.av{left:18px;animation-delay:-3s}
+@keyframes peek{0%,70%,100%{transform:translateY(14px)}78%,92%{transform:translateY(0)}}
+.hero{position:relative}
+.hero img{transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
+.dark{position:fixed;inset:0;background:#0c0205;z-index:50;pointer-events:none;animation:lighton 1.6s steps(1,end) forwards}
+@keyframes lighton{0%{opacity:1}18%{opacity:.35}24%{opacity:1}40%{opacity:.2}46%{opacity:.9}60%{opacity:0}100%{opacity:0;visibility:hidden}}
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
+.game.soon{cursor:default;filter:saturate(.35) brightness(.8)}
+.game.soon .ic{background:#b89a86;color:#f7ecd4}
+.social{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:14px}
+.social a{color:var(--gold2)}
+.vid{width:100%;border-radius:18px;background:#000;aspect-ratio:9/16;max-height:60vh}
+.back{border:0;background:none;color:var(--gold2);font-weight:800;padding:8px 0;cursor:pointer;align-self:flex-start;font-size:16px}
+.top{cursor:pointer}
+.reveal{border:0;width:100%;min-height:220px;border-radius:22px;background:repeating-linear-gradient(45deg,#3a0b14 0 14px,#43101a 14px 28px);color:var(--gold2);font-weight:800;font-size:20px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(246,214,138,.35)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="stk" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="3.2" result="d"/><feFlood flood-color="#fff4d6"/><feComposite in2="d" operator="in" result="o"/><feDropShadow in="o" dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".35" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+<div class="dark" id="dark"></div><canvas id="fx"></canvas>
+<main>
+  <div class="top" id="toHub" role="button" tabindex="0" aria-label="Ir al inicio">
+    <img src="logo.png" alt="" class="mini">
+    El Sótano de María
+  </div>
+  <section class="screen" id="app"></section>
+</main>
+<script>
+{
+const PAIRS=[
+["¿Quién llega siempre tarde?","¿Quién tarda más en arreglarse?"],
+["¿Quién moriría primero en una peli de miedo?","¿Quién se asusta con más facilidad?"],
+["¿Quién es el último en irse de fiesta?","¿Quién tiene más peligro de fiesta?"],
+["¿Quién liga más?","¿Quién tiene más ex?"],
+["¿Quién se iría a vivir a otro país sin pensarlo?","¿Quién ha viajado más?"],
+["¿Quién está siempre con el móvil?","¿Quién contesta antes los mensajes?"],
+["¿Quién sería mejor padre o madre?","¿Quién cuida más de los demás?"],
+["¿Quién se casaría en Las Vegas?","¿Quién es más impulsivo?"],
+["¿Quién ganaría Supervivientes?","¿Quién aguanta más sin comer?"],
+["¿Quién tiene peor gusto para la música?","¿Quién pone siempre la música en las fiestas?"],
+["¿Quién es más rencoroso?","¿Quién se ha enfadado más veces con el grupo?"],
+["¿Quién miente mejor?","¿Quién sería buen político?"],
+["¿Quién ha hecho más el ridículo?","¿Quién da más vergüenza ajena?"],
+["¿Quién se gasta más dinero en tonterías?","¿Quién es más caprichoso?"],
+["¿Quién cocina mejor?","¿Quién come más?"],
+["¿Quién cambia más de trabajo?","¿Quién tiene el trabajo más raro?"],
+["¿Quién cuenta peor los chistes?","¿Quién se ríe de sus propios chistes?"],
+["¿Quién cae mejor a las madres del grupo?","¿Quién es más pelota?"],
+["¿Quién desaparece en las fiestas sin avisar?","¿Quién se va antes a casa?"],
+["¿Quién será millonario antes de los 40?","¿Quién es más ambicioso?"],
+["¿Quién se enamora más rápido?","¿Quién es más romántico?"],
+["¿Quién es más cotilla?","¿Quién se entera antes de todo?"],
+["¿Quién tiene la casa más desordenada?","¿Quién pierde más cosas?"],
+["¿Quién duerme más?","¿Quién está siempre cansado?"],
+["¿Quién haría puenting sin pensarlo?","¿Quién es más temerario?"],
+["¿Quién llora con un anuncio de la lotería?","¿Quién es más sensible?"],
+["¿Quién se pica más cuando pierde?","¿Quién es más competitivo?"],
+["¿Quién conduce peor?","¿Quién tiene más multas?"],
+["¿Quién pide siempre lo mismo en el bar?","¿Quién es más de costumbres?"],
+["¿Quién se hace más selfies?","¿Quién sube más stories?"],
+["¿Quién se pone contentillo antes?","¿Quién aguanta peor la fiesta?"],
+["¿Quién cancela más planes?","¿Quién pone más excusas para no venir?"],
+["¿Quién hace más locuras de fiesta?","¿Quién se tiraría vestido a una piscina?"],
+["¿Quién guarda mejor un secreto?","¿Quién es más reservado?"],
+["¿Quién tiene más pinta de influencer?","¿Quién se preocupa más por su imagen?"],
+["¿Quién tiene peor orientación?","¿Quién se pierde más con el GPS?"],
+["¿Quién mandaría en un apocalipsis zombi?","¿Quién organiza siempre los planes?"],
+["¿Quién tiene la afición más rara?","¿Quién es más friki?"],
+["¿Quién no sabe decir que no?","¿Quién es más buena gente?"],
+["¿Quién discute más por WhatsApp?","¿Quién manda más audios?"]
+];
+const EY=(x,y,r=4.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2a0a10"/><circle cx="${x+1.5}" cy="${y-1.5}" r="${r/3}" fill="#fff"/>`;
+const AVATARS=[
+{id:'zorro',n:'Zorro',bg:'#fff4d6',s:`<path d="M22 38 L27 12 L44 30Z M78 38 L73 12 L56 30Z" fill="#d9692e"/><path d="M26 33 L28 20 L37 30Z M74 33 L72 20 L63 30Z" fill="#3a0b14"/><path d="M18 36 Q50 22 82 36 L50 86Z" fill="#e07a3a"/><path d="M30 52 Q50 60 70 52 L50 86Z" fill="#fff8ec"/>${EY(38,47)}${EY(62,47)}<circle cx="50" cy="82" r="4.5" fill="#2a0a10"/>`},
+{id:'buho',n:'Búho',bg:'#e0b24f',s:`<path d="M22 34 L26 14 L40 28Z M78 34 L74 14 L60 28Z" fill="#7a4228"/><ellipse cx="50" cy="58" rx="32" ry="32" fill="#8a4b2e"/><ellipse cx="50" cy="72" rx="18" ry="14" fill="#c98b55"/><circle cx="37" cy="50" r="12" fill="#fff4d6"/><circle cx="63" cy="50" r="12" fill="#fff4d6"/>${EY(37,50,6)}${EY(63,50,6)}<path d="M45 60 L55 60 L50 70Z" fill="#f0a53a"/>`},
+{id:'gato',n:'Gato',bg:'#f2a7a0',s:`<path d="M22 46 L25 14 L46 32Z M78 46 L75 14 L54 32Z" fill="#5e5e6e"/><path d="M27 38 L28 22 L39 32Z M73 38 L72 22 L61 32Z" fill="#f2a7a0"/><circle cx="50" cy="57" r="30" fill="#6b6b7a"/>${EY(39,52)}${EY(61,52)}<path d="M46 62 L54 62 L50 67Z" fill="#f28a96"/><path d="M50 67 Q46 72 42 70 M50 67 Q54 72 58 70" stroke="#2a0a10" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 58 L34 62 M14 68 L34 66 M86 58 L66 62 M86 68 L66 66" stroke="#3a0b14" stroke-width="1.8" stroke-linecap="round"/>`},
+{id:'oso',n:'Oso',bg:'#e0b24f',s:`<circle cx="26" cy="32" r="11" fill="#7a4a2c"/><circle cx="74" cy="32" r="11" fill="#7a4a2c"/><circle cx="26" cy="32" r="5" fill="#c98b55"/><circle cx="74" cy="32" r="5" fill="#c98b55"/><circle cx="50" cy="56" r="30" fill="#8a5a3a"/><ellipse cx="50" cy="67" rx="14" ry="11" fill="#d9ab7f"/>${EY(39,50)}${EY(61,50)}<ellipse cx="50" cy="63" rx="5" ry="3.6" fill="#2a0a10"/><path d="M50 66 V71" stroke="#2a0a10" stroke-width="2"/>`},
+{id:'conejo',n:'Conejo',bg:'#9fd3c7',s:`<ellipse cx="38" cy="28" rx="8" ry="22" fill="#fbf1e1"/><ellipse cx="62" cy="28" rx="8" ry="22" fill="#fbf1e1"/><ellipse cx="38" cy="28" rx="4" ry="16" fill="#f4a6b4"/><ellipse cx="62" cy="28" rx="4" ry="16" fill="#f4a6b4"/><circle cx="50" cy="63" r="26" fill="#fbf1e1"/>${EY(41,59)}${EY(59,59)}<ellipse cx="50" cy="68" rx="4" ry="3" fill="#f28a96"/><path d="M50 71 Q46 76 43 74 M50 71 Q54 76 57 74" stroke="#2a0a10" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="36" cy="70" r="4" fill="#f4a6b4" opacity=".6"/><circle cx="64" cy="70" r="4" fill="#f4a6b4" opacity=".6"/>`},
+{id:'cerdo',n:'Cerdo',bg:'#fff4d6',s:`<path d="M22 40 L26 20 L40 32Z M78 40 L74 20 L60 32Z" fill="#e88a9c"/><circle cx="50" cy="57" r="30" fill="#f4a6b4"/>${EY(38,49)}${EY(62,49)}<ellipse cx="50" cy="65" rx="13" ry="9" fill="#e88a9c"/><ellipse cx="45" cy="65" rx="2.5" ry="3.5" fill="#8a2a3a"/><ellipse cx="55" cy="65" rx="2.5" ry="3.5" fill="#8a2a3a"/>`},
+{id:'rana',n:'Rana',bg:'#e0b24f',s:`<ellipse cx="50" cy="63" rx="34" ry="25" fill="#5fae5c"/><circle cx="32" cy="40" r="13" fill="#5fae5c"/><circle cx="68" cy="40" r="13" fill="#5fae5c"/><circle cx="32" cy="40" r="8" fill="#fff4d6"/><circle cx="68" cy="40" r="8" fill="#fff4d6"/>${EY(32,40)}${EY(68,40)}<path d="M32 66 Q50 80 68 66" stroke="#2a0a10" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="26" cy="62" r="4" fill="#f28a96" opacity=".6"/><circle cx="74" cy="62" r="4" fill="#f28a96" opacity=".6"/>`},
+{id:'panda',n:'Panda',bg:'#f2a7a0',s:`<circle cx="25" cy="31" r="11" fill="#26262e"/><circle cx="75" cy="31" r="11" fill="#26262e"/><circle cx="50" cy="56" r="30" fill="#fbf8f2"/><ellipse cx="38" cy="52" rx="8" ry="10" transform="rotate(-25 38 52)" fill="#26262e"/><ellipse cx="62" cy="52" rx="8" ry="10" transform="rotate(25 62 52)" fill="#26262e"/><circle cx="39" cy="51" r="3.5" fill="#fff"/><circle cx="61" cy="51" r="3.5" fill="#fff"/><ellipse cx="50" cy="65" rx="5" ry="3.5" fill="#26262e"/><path d="M50 68 Q46 73 43 71 M50 68 Q54 73 57 71" stroke="#26262e" stroke-width="2" fill="none" stroke-linecap="round"/>`},
+{id:'mono',n:'Mono',bg:'#e0b24f',s:`<circle cx="20" cy="54" r="11" fill="#7a4a2c"/><circle cx="80" cy="54" r="11" fill="#7a4a2c"/><circle cx="20" cy="54" r="6" fill="#e8c39e"/><circle cx="80" cy="54" r="6" fill="#e8c39e"/><circle cx="50" cy="54" r="29" fill="#7a4a2c"/><circle cx="41" cy="50" r="11" fill="#e8c39e"/><circle cx="59" cy="50" r="11" fill="#e8c39e"/><ellipse cx="50" cy="66" rx="18" ry="13" fill="#e8c39e"/>${EY(41,50)}${EY(59,50)}<circle cx="47" cy="62" r="1.6" fill="#2a0a10"/><circle cx="53" cy="62" r="1.6" fill="#2a0a10"/><path d="M42 70 Q50 76 58 70" stroke="#2a0a10" stroke-width="2.4" fill="none" stroke-linecap="round"/>`},
+{id:'leon',n:'León',bg:'#fff4d6',s:`<circle cx="50" cy="54" r="36" fill="#b9602a"/><circle cx="31" cy="34" r="7" fill="#e8b04a"/><circle cx="69" cy="34" r="7" fill="#e8b04a"/><circle cx="50" cy="56" r="24" fill="#e8b04a"/>${EY(41,51)}${EY(59,51)}<path d="M45 61 L55 61 L50 66Z" fill="#6d1a2a"/><path d="M50 66 Q46 71 42 69 M50 66 Q54 71 58 69" stroke="#2a0a10" stroke-width="2" fill="none" stroke-linecap="round"/>`},
+{id:'pinguino',n:'Pingüino',bg:'#9fd3c7',s:`<ellipse cx="50" cy="56" rx="31" ry="32" fill="#26262e"/><path d="M50 40 C36 30 22 44 30 60 C34 74 44 80 50 80 C56 80 66 74 70 60 C78 44 64 30 50 40Z" fill="#fbf8f2"/>${EY(41,52)}${EY(59,52)}<path d="M43 61 L57 61 L50 70Z" fill="#f0a53a"/><circle cx="34" cy="64" r="4" fill="#f4a6b4" opacity=".7"/><circle cx="66" cy="64" r="4" fill="#f4a6b4" opacity=".7"/>`},
+{id:'vaca',n:'Vaca',bg:'#f2a7a0',s:`<path d="M30 30 Q26 18 32 14 M70 30 Q74 18 68 14" stroke="#d9b56a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="18" cy="44" rx="10" ry="6" fill="#fbf8f2"/><ellipse cx="82" cy="44" rx="10" ry="6" fill="#fbf8f2"/><ellipse cx="50" cy="52" rx="27" ry="28" fill="#fbf8f2"/><path d="M28 40 Q34 30 44 34 Q42 46 30 48Z" fill="#6d1a2a"/><circle cx="66" cy="36" r="6" fill="#6d1a2a"/>${EY(40,50)}${EY(60,50)}<ellipse cx="50" cy="70" rx="17" ry="11" fill="#f4a6b4"/><ellipse cx="44" cy="70" rx="2.5" ry="3.5" fill="#8a2a3a"/><ellipse cx="56" cy="70" rx="2.5" ry="3.5" fill="#8a2a3a"/>`},
+{id:'perro',n:'Perro',bg:'#e0b24f',s:`<ellipse cx="22" cy="50" rx="9" ry="20" transform="rotate(18 22 50)" fill="#6e3f24"/><ellipse cx="78" cy="50" rx="9" ry="20" transform="rotate(-18 78 50)" fill="#6e3f24"/><circle cx="50" cy="54" r="27" fill="#c98b55"/><ellipse cx="50" cy="66" rx="14" ry="11" fill="#f0d2ae"/>${EY(40,49)}${EY(60,49)}<ellipse cx="50" cy="61" rx="5.5" ry="4" fill="#2a0a10"/><path d="M46 70 Q50 80 54 70Z" fill="#f28a96"/>`},
+{id:'raton',n:'Ratón',bg:'#9fd3c7',s:`<circle cx="26" cy="36" r="16" fill="#9a9aa8"/><circle cx="74" cy="36" r="16" fill="#9a9aa8"/><circle cx="26" cy="36" r="9" fill="#f4a6b4"/><circle cx="74" cy="36" r="9" fill="#f4a6b4"/><ellipse cx="50" cy="60" rx="24" ry="24" fill="#a8a8b6"/>${EY(42,56)}${EY(58,56)}<circle cx="50" cy="67" r="3.5" fill="#f28a96"/><path d="M18 64 L38 67 M18 72 L38 70 M82 64 L62 67 M82 72 L62 70" stroke="#3a0b14" stroke-width="1.6" stroke-linecap="round"/>`},
+{id:'koala',n:'Koala',bg:'#f2a7a0',s:`<circle cx="22" cy="40" r="16" fill="#8d8d9b"/><circle cx="78" cy="40" r="16" fill="#8d8d9b"/><circle cx="22" cy="40" r="9" fill="#fbf1e1"/><circle cx="78" cy="40" r="9" fill="#fbf1e1"/><circle cx="50" cy="56" r="28" fill="#9a9aa8"/>${EY(39,52)}${EY(61,52)}<ellipse cx="50" cy="63" rx="7" ry="10" fill="#3a3a44"/>`},
+{id:'pollito',n:'Pollito',bg:'#9fd3c7',s:`<path d="M46 26 Q48 16 52 24 Q54 14 58 26" stroke="#e0a82e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="58" r="30" fill="#f5d042"/>${EY(40,54)}${EY(60,54)}<path d="M44 62 L56 62 L50 70Z" fill="#f08a2a"/><circle cx="32" cy="64" r="4.5" fill="#f28a96" opacity=".7"/><circle cx="68" cy="64" r="4.5" fill="#f28a96" opacity=".7"/>`}
+];
+const AV=(id,cls='')=>{const a=AVATARS.find(x=>x.id===id)||AVATARS[0];return `<span class="av ${cls}" title="${a.n}"><svg viewBox="-6 2 112 104" aria-hidden="true"><g filter="url(#stk)">${a.s}</g></svg></span>`};
+
+const GAMES=[{id:'a-la-de-tres',name:'A la de tres',icon:'3',tag:'Impostor con preguntas. A la de tres, todos señaláis.',video:null}];
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={view:'home',players:[],avs:[],secret:true,previa:false,two:false,round:null,used:[]};
+try{const k=JSON.parse(localStorage.getItem('aladetres')||'null');if(k){S.players=k.players||[];S.avs=k.avs||[];S.secret=k.secret!==false;S.previa=!!k.previa;S.two=!!k.two}}catch(e){}
+const save=()=>{try{localStorage.setItem('aladetres',JSON.stringify({players:S.players,avs:S.avs,secret:S.secret,previa:S.previa,two:S.two}))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const freeAv=()=>{const f=AVATARS.filter(a=>!S.avs.includes(a.id));const pool=f.length?f:AVATARS;return pool[Math.random()*pool.length|0].id};
+while(S.avs.length<S.players.length)S.avs.push(freeAv());S.avs.length=S.players.length;
+const P=i=>AV(S.avs[i]||'zorro');
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+let timer=null;
+let AC=null;
+const click=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[[2400,0],[1300,.045]].forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.12,t+d+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d+.035);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+.04)})}catch(e){}};
+document.addEventListener('click',e=>{if(e.target.closest('button,a.game,.btn'))click()},true);
+const confetti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#fx'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;const cs=['#e0b24f','#f6d68a','#fff4d6','#c8892a'];const ps=Array.from({length:140},()=>({x:Math.random()*W,y:-20-Math.random()*H*.6,w:6+Math.random()*6,h:3+Math.random()*4,v:2+Math.random()*3,r:Math.random()*6,s:(Math.random()-.5)*.3,d:(Math.random()-.5)*1.2,c:cs[Math.random()*4|0]}));const t0=performance.now();const f=t=>{x.clearRect(0,0,W,H);ps.forEach(p=>{p.y+=p.v;p.x+=p.d+Math.sin((t+p.r*100)/300);p.r+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});if(t-t0<3200)requestAnimationFrame(f);else x.clearRect(0,0,W,H)};requestAnimationFrame(f)};
+function go(v){S.view=v;clearTimeout(timer);render();window.scrollTo(0,0)}
+
+function newRound(){S.avs=S.avs.map(x=>x||freeAv());save();
+  if(S.used.length>=PAIRS.length)S.used=[];
+  let i;do{i=Math.random()*PAIRS.length|0}while(S.used.includes(i));
+  S.used.push(i);
+  const n=S.players.length;const k=S.two&&n>=7?2:1;
+  const imps=shuffle([...Array(n).keys()]).slice(0,k);
+  const flip=Math.random()<.5;
+  const [a,b]=flip?[PAIRS[i][1],PAIRS[i][0]]:PAIRS[i];
+  S.round={real:a,fake:b,imps,turn:0,shown:false,order:shuffle([...Array(n).keys()]),stage:0,voted:null};
+  go('pass');
+}
+
+const V={
+home(){return `
+  <div class="hero"><img src="logo.png" alt="Logo de El Sótano de María: bombilla con una M dorada"></div>
+  <h1 style="color:var(--ink)">El Sótano de <em>María</em></h1>
+  <p class="lead">¿Qué quieres hacer?</p>
+  <div class="games">
+    <div class="peek r">${AV('zorro')}<button class="game" data-go="hub"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div><div><b>Jugar</b><span>Elige un juego para vuestra quedada.</span></div></button></div>
+    <button class="game" data-go="follow"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.4 3.2 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5c3.4 0 5.6 3.4 4.1 6.8C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></div><div><b>Síguenos</b><span>Juegos nuevos cada semana en redes.</span></div></button>
+    <div class="peek l">${AV('pollito')}<a class="game" href="https://www.instagram.com/sotanodemaria/"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 21h6v-1.5H9zM12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="currentColor"/></svg></div><div><b>Propón un juego</b><span>Escríbenos por Instagram y lo probamos.</span></div></a></div>
+  </div>
+  <div class="spacer"></div>
+  <p class="hint">Guárdalo hoy, juégalo esta noche.</p>`},
+hub(){return `
+  <button class="back" data-go="home">‹ Inicio</button>
+  <h2>Elige juego</h2>
+  <div class="games">
+    ${GAMES.map((g,i)=>`<div class="peek ${i%2?'l':'r'}">${AV(['mono','rana','perro'][i%3])}<button class="game" data-game="${g.id}"><div class="ic">${g.icon}</div><div><b>${g.name}</b><span>${g.tag}</span></div></button></div>`).join('')}
+    <div class="peek l">${AV('pinguino')}<div class="game soon"><div class="ic">+</div><div><b>Muy pronto</b><span>Más juegos en camino.</span></div></div></div>
+  </div>`},
+follow(){return `
+  <button class="back" data-go="home">‹ Inicio</button>
+  <h2>Síguenos</h2>
+  <p class="lead" style="text-align:left">Cada semana explicamos juegos nuevos para quedadas, previas y cenas.</p>
+  <div class="games">
+    <a class="game" href="https://www.tiktok.com/@sotanodemaria"><div class="ic">T</div><div><b>TikTok</b><span>@sotanodemaria</span></div></a>
+    <a class="game" href="https://www.instagram.com/sotanodemaria/"><div class="ic">I</div><div><b>Instagram</b><span>@sotanodemaria</span></div></a>
+    <a class="game" href="https://www.youtube.com/@elsotanodemaria"><div class="ic">Y</div><div><b>YouTube</b><span>@elsotanodemaria</span></div></a>
+  </div>`},
+info(){const g=GAMES[0];return `
+  <button class="back" data-go="hub">‹ Todos los juegos</button>
+  <h2>${g.name}</h2>
+  ${g.video?`<video class="vid" src="${g.video}" controls playsinline preload="metadata"></video>`:''}
+  <p class="lead" style="text-align:left">Todos tienen la misma pregunta sobre la gente de la mesa. Todos menos uno. A la de tres, señaláis. ¿Quién tenía la otra?</p>
+  <div class="card"><ol style="margin:0;padding-left:20px;display:grid;gap:10px">
+    <li>Apuntad los nombres. De 4 a 12 personas.</li>
+    <li>Pasaos el móvil: cada uno ve su pregunta en secreto. Siempre va sobre la gente de la mesa.</li>
+    <li>Uno tiene una pregunta parecida pero distinta: es el impostor.</li>
+    <li>Dejad el móvil en el centro. A la de tres, todos señaláis a la vez a quien responde a vuestra pregunta.</li>
+    <li>Se descubre la pregunta buena. Cada uno explica por qué ha señalado a quien ha señalado.</li>
+    <li>A la de tres otra vez, señaláis a quien creéis que es el impostor. Si lo pilláis, gana el grupo.</li>
+  </ol></div>
+  <p class="hint">Si el impostor no sabe que lo es, cualquiera puede dudar de sí mismo.</p>
+  <button class="btn" data-go="setup">Jugar</button>`},
+setup(){const n=S.players.length;return `
+  <button class="back" data-go="info">‹ Cómo se juega</button>
+  <h2>¿Quién juega?</h2>
+  <form class="row" id="add"><input type="text" id="name" placeholder="Nombre" maxlength="16" autocomplete="off" aria-label="Nombre del jugador"><button class="btn" style="width:auto;min-width:96px">Añadir</button></form>
+  <div class="chips">${S.players.map((p,i)=>`<span class="chip"><button class="pick" data-pick="${i}" aria-label="Cambiar el animal de ${esc(p)}">${P(i)}</button>${esc(p)}<button data-del="${i}" aria-label="Quitar ${esc(p)}">✕</button></span>`).join('')||'<span class="hint">Aún no hay nadie.</span>'}</div>
+  ${S.players.length?'<p class="hint">Toca tu animal si quieres cambiarlo.</p>':''}
+  <div class="card">
+    <label class="opt"><span>El impostor no sabe que lo es<small>Nadie sabe si tiene la pregunta buena.</small></span><span class="sw"><input type="checkbox" id="secret" ${S.secret?'checked':''}><span></span></span></label>
+    <label class="opt"><span>Modo previa<small>Si pilláis al impostor, bebe. Si se libra, reparte.</small></span><span class="sw"><input type="checkbox" id="previa" ${S.previa?'checked':''}><span></span></span></label>
+    <label class="opt"><span>Dos impostores<small>Solo con 7 personas o más.</small></span><span class="sw"><input type="checkbox" id="two" ${S.two?'checked':''}><span></span></span></label>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn" id="start" ${n<4?'disabled':''}>${n<4?`Faltan ${4-n} para empezar`:'Repartir preguntas'}</button>`},
+pick(){const i=S.picking;return `
+  <h2>${esc(S.players[i]||'')}, elige tu animal</h2>
+  <div class="grid">${AVATARS.map(a=>{const o=S.avs.indexOf(a.id);const t=o>=0&&o!==i;return `<button data-av="${a.id}" class="${S.avs[i]===a.id?'on':t?'taken':''}" ${t?'disabled':''}>${AV(a.id,'m')}${a.n}</button>`}).join('')}</div>
+  <p class="hint">Los apagados ya los tiene otro jugador.</p>`},
+pass(){const r=S.round;const p=S.players[r.order[r.turn]];
+  if(!r.shown)return `
+  <p class="hint">Jugador ${r.turn+1} de ${S.players.length}</p>
+  <p class="lead">Pásale el móvil a</p>
+  <div class="center">${AV(S.avs[r.order[r.turn]],'l')}<div class="who big">${esc(p)}</div></div>
+  <div class="spacer"></div>
+  <button class="reveal" id="show">Toca para ver tu pregunta<br><span style="font-size:15px;color:var(--mute);font-weight:600">Que no mire nadie más</span></button>`;
+  const me=r.order[r.turn];const imp=r.imps.includes(me);
+  return `
+  <div class="center">${AV(S.avs[r.order[r.turn]],'m')}<div class="who big" style="font-size:28px">${esc(p)}</div></div>
+  <div class="card q">${!S.secret&&imp?'<small>Eres el impostor</small>':'<small>Tu pregunta</small>'}${esc(imp?r.fake:r.real)}</div>
+  <p class="hint">Piensa a quién de la mesa vas a señalar. No lo digas.</p>
+  <div class="spacer"></div>
+  <button class="btn" id="next">${r.turn+1<S.players.length?'Ocultar y pasar':'Ocultar y dejar el móvil'}</button>`},
+ready(){return `
+  <h2>Todos listos</h2>
+  <p class="lead">Dejad el móvil en el centro de la mesa, donde lo veáis todos.</p>
+  <div class="spacer"></div>
+  <button class="btn" id="count">A la de tres</button>`},
+count(){return `<div class="spacer"></div><div class="count big" id="num">3</div><div class="spacer"></div>`},
+pointed(){const r=S.round;return r.stage===0?`
+  <div class="spacer"></div>
+  <div class="point big">¡SEÑALAD!</div>
+  <p class="lead">Que nadie baje el dedo. Mirad bien a quién señala cada uno.</p>
+  <div class="spacer"></div>
+  <button class="btn" id="truth">Ver la pregunta buena</button>`:`
+  <div class="spacer"></div>
+  <div class="point big">¡SEÑALAD!</div>
+  <p class="lead">¿A quién ha señalado la mayoría?</p>
+  <div class="spacer"></div>
+  <button class="btn" data-go="vote">Elegir al acusado</button>`},
+truth(){const r=S.round;return `
+  <p class="lead">La pregunta buena era</p>
+  <div class="card q">${esc(r.real)}</div>
+  <p class="lead">Que cada uno explique por qué ha señalado a quien ha señalado. El impostor tiene que disimular.</p>
+  <div class="spacer"></div>
+  <button class="btn" id="count2">Votar a la de tres</button>`},
+vote(){return `
+  <h2>¿A quién señaló la mayoría?</h2>
+  <div class="list">${S.players.map((p,i)=>`<button data-vote="${i}">${P(i)}<span>${esc(p)}</span></button>`).join('')}</div>
+  <div class="spacer"></div>`},
+end(){const r=S.round;const names=r.imps.map(i=>S.players[i]);const caught=r.imps.includes(r.voted);const acc=S.players[r.voted];
+  const two=names.length>1;
+  return `
+  <div class="verdict">
+    <p class="lead">${two?'Los impostores eran':'El impostor era'}</p>
+    <div class="center" style="display:flex;justify-content:center;gap:12px">${r.imps.map(i=>AV(S.avs[i],'l')).join('')}</div>
+    <h1>${names.map(esc).join(' y ')}</h1>
+    <div class="card q"><small>Su pregunta</small>${esc(r.fake)}</div>
+    <h2 style="color:${caught?'var(--gold2)':'var(--bad)'}">${caught?`¡Pillado${two?' uno':''}!`:`${esc(acc)} era inocente`}</h2>
+    ${S.previa?`<div class="drink">${caught?`${esc(acc)} bebe 2 tragos`:`${names.map(esc).join(' y ')} ${two?'reparten':'reparte'} 3 tragos. ${esc(acc)} bebe 1 por inocente`}</div>`:''}
+  </div>
+  <div class="spacer"></div>
+  <button class="btn" id="again">Otra ronda</button>
+  <button class="btn ghost" data-go="setup">Cambiar jugadores</button>`}
+};
+
+function render(){app.innerHTML=V[S.view]();const t=$('#toHub');if(t)t.style.visibility=S.view==='home'?'hidden':'';bind()}
+function runCount(after){
+  go('count');let n=3;buzz(60);
+  const tick=()=>{n--;if(n>0){$('#num').textContent=n;$('#num').style.animation='none';void $('#num').offsetWidth;$('#num').style.animation='';buzz(60);timer=setTimeout(tick,900)}else{buzz([200,80,200]);after()}};
+  timer=setTimeout(tick,900);
+}
+function bind(){
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  app.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>go('info'));
+  const f=$('#add');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#name').value.trim();if(v&&S.players.length<12&&!S.players.includes(v)){S.players.push(v);S.avs.push(null);S.picking=S.players.length-1;save();go('pick');return}render();$('#name').focus()}}
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.players.splice(+b.dataset.del,1);S.avs.splice(+b.dataset.del,1);save();render()});
+  ['secret','previa','two'].forEach(k=>{const el=$('#'+k);if(el)el.onchange=()=>{S[k]=el.checked;save()}});
+  app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.picking=+b.dataset.pick;go('pick')});
+  app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{const i=S.picking;S.avs[i]=b.dataset.av;save();go('setup');setTimeout(()=>{const n=$('#name');if(n)n.focus()},50)});
+  const st=$('#start');if(st)st.onclick=newRound;
+  const sh=$('#show');if(sh)sh.onclick=()=>{S.round.shown=true;render()};
+  const nx=$('#next');if(nx)nx.onclick=()=>{const r=S.round;r.shown=false;r.turn++;if(r.turn>=S.players.length)go('ready');else render()};
+  const c1=$('#count');if(c1)c1.onclick=()=>{S.round.stage=0;runCount(()=>go('pointed'))};
+  const tr=$('#truth');if(tr)tr.onclick=()=>go('truth');
+  const c2=$('#count2');if(c2)c2.onclick=()=>{S.round.stage=1;runCount(()=>go('pointed'))};
+  app.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{S.round.voted=+b.dataset.vote;go('end');if(S.round.imps.includes(S.round.voted))confetti()});
+  const ag=$('#again');if(ag)ag.onclick=newRound;
+}
+$('#toHub').onclick=()=>{if(S.view!=='count')go('home')};
+const h=window.claude?.hot;
+const start=d=>{if(d&&d.players){S.players=d.players;S.avs=d.avs||S.avs;S.secret=d.secret;S.previa=d.previa;S.two=d.two}S.view='home';S.round=null;render()};
+h?.snapshot?.(()=>S);
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
