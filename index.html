@@ -182,7 +182,7 @@ const AV=(id,cls='')=>{const a=AVATARS.find(x=>x.id===id)||AVATARS[0];return `<s
 
 const WOLF='<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><path d="M10 8 L24 22 L40 22 L54 8 L52 32 C52 46 42 56 32 58 C22 56 12 46 12 32Z" fill="currentColor"/><circle cx="24" cy="34" r="3.5" fill="#6d1a2a"/><circle cx="40" cy="34" r="3.5" fill="#6d1a2a"/><path d="M28 46 L32 50 L36 46Z" fill="#6d1a2a"/></svg>';
 const GAMES=[
-{id:'a-la-de-tres',name:'A la de tres',icon:'3',tag:'Impostor con preguntas. A la de tres, todos señaláis.',video:null,min:4,start:'Repartir preguntas',
+{id:'a-la-de-tres',hidden:true,name:'A la de tres',icon:'3',tag:'Impostor con preguntas. A la de tres, todos señaláis.',video:null,min:4,start:'Repartir preguntas',
  lead:'Todos tienen la misma pregunta sobre la gente de la mesa. Todos menos uno. A la de tres, señaláis. ¿Quién tenía la otra?',
  rules:['Apuntad los nombres. De 4 a 12 personas.','Pasaos el móvil: cada uno ve su pregunta en secreto. Siempre va sobre la gente de la mesa.','Uno tiene una pregunta parecida pero distinta: es el impostor.','Dejad el móvil en el centro. A la de tres, todos señaláis a la vez a quien responde a vuestra pregunta.','Se descubre la pregunta buena. Cada uno explica por qué ha señalado a quien ha señalado.','A la de tres otra vez, señaláis a quien creéis que es el impostor. Si lo pilláis, gana el grupo.'],
  hint:'Si el impostor no sabe que lo es, cualquiera puede dudar de sí mismo.'},
@@ -277,7 +277,7 @@ hub(){return `
   <button class="back" data-go="home">‹ Inicio</button>
   <h2>Elige juego</h2>
   <div class="games">
-    ${GAMES.map((g,i)=>`<div class="peek ${i%2?'l':'r'}">${AV(['mono','rana','perro'][i%3])}<button class="game" data-game="${g.id}"><div class="ic">${g.icon}</div><div><b>${g.name}</b><span>${g.tag}</span></div></button></div>`).join('')}
+    ${GAMES.filter(g=>!g.hidden).map((g,i)=>`<div class="peek ${i%2?'l':'r'}">${AV(['mono','rana','perro'][i%3])}<button class="game" data-game="${g.id}"><div class="ic">${g.icon}</div><div><b>${g.name}</b><span>${g.tag}</span></div></button></div>`).join('')}
     <div class="peek l">${AV('pinguino')}<div class="game soon"><div class="ic">+</div><div><b>Muy pronto</b><span>Más juegos en camino.</span></div></div></div>
   </div>`},
 follow(){return `
