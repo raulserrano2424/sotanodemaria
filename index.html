@@ -193,7 +193,7 @@ const GAMES=[
 ];
 GAMES.push({id:'palabra-asesina',name:'Palabra Asesina',icon:'<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><path d="M8 12h48a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H28l-12 10v-10H8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M30 20h4v12h-4zM30 36h4v4h-4z" fill="#6d1a2a"/></svg>',tag:'Haz que tu víctima diga tu palabra sin que se dé cuenta.',video:null,min:4,start:'Repartir misiones',
  lead:'El juego para toda la cena: a cada uno le toca una víctima y una palabra. Consigue que la diga… sin que se dé cuenta de que vas a por ella.',
- rules:['Apuntad los nombres. De 4 a 20 personas.','Pasaos el móvil: a cada uno le toca en secreto una víctima y una palabra.','Durante la cena, consigue que tu víctima diga tu palabra. Si la dice, queda fuera y empieza otra ronda: todos los que seguís recibís víctima y palabra nuevas.','Disimula: si tu víctima se da cuenta de que vas a por ella, te dice «palabra asesina» y el eliminado eres tú. Si acusa a quien no es, la eliminada es ella.','Cuando quedéis 3, ya no se puede decir «palabra asesina».','Gana el último que quede vivo. Dejad el móvil en la mesa: sirve para apuntar las bajas y para volver a mirar tu misión.','Modo chupito: nadie queda fuera. Quien dice la palabra bebe, quien se la hizo decir suma un punto y recibe misión nueva. Gana quien más puntos tenga al terminar.'],
+ rules:['Apuntad los nombres. De 4 a 20 personas.','Pasaos el móvil: a cada uno le toca en secreto una víctima y una palabra.','Durante la cena, consigue que tu víctima diga tu palabra. Si la dice, queda fuera y empieza otra ronda: todos los que seguís recibís víctima y palabra nuevas.','Disimula: si tu víctima se da cuenta de que vas a por ella, te dice «palabra asesina» y el eliminado eres tú. Si acusa a quien no es, la eliminada es ella.','Vale si tu víctima la dice en plural o en diminutivo (croquetas, croquetita), pero no palabras derivadas (croquetero).','Cuando quedéis 3, ya no se puede decir «palabra asesina».','Gana el último que quede vivo. Dejad el móvil en la mesa: sirve para apuntar las bajas y para volver a mirar tu misión.','Modo chupito: nadie queda fuera. Quien dice la palabra bebe, quien se la hizo decir suma un punto y recibe misión nueva. Gana quien más puntos tenga al terminar.'],
  hint:'Las palabras ya las pone la app: animales, películas, ciudades, objetos, comida, famosos… Si no te gusta la tuya, puedes cambiarla 3 veces en toda la partida.'});
 const PWORDS=["jirafa", "pingüino", "canguro", "tiburón", "cocodrilo", "murciélago", "pulpo", "camello", "hipopótamo", "mapache", "flamenco", "tortuga", "Titanic", "Shrek", "Frozen", "Torrente", "Gladiator", "Avatar", "Matrix", "Jumanji", "Grease", "Rocky", "Tiburón", "Mamma Mia", "Toy Story", "El Rey León", "Harry Potter", "Star Wars", "París", "Londres", "Nueva York", "Tokio", "Roma", "Cádiz", "Benidorm", "Marbella", "Ibiza", "Las Vegas", "Venecia", "Lisboa", "Salamanca", "Tenerife", "Berlín", "Cancún", "paraguas", "linterna", "chancla", "tijeras", "sacacorchos", "microondas", "calcetín", "mando a distancia", "cepillo de dientes", "mochila", "cargador", "almohada", "bufanda", "táper", "espejo", "maleta", "brújula", "telescopio", "trampolín", "peluca", "sombrero", "hamaca", "escoba", "globo", "termómetro", "acordeón", "croqueta", "gazpacho", "aguacate", "sushi", "churros", "kétchup", "mayonesa", "pistacho", "sandía", "aceituna", "polvorón", "turrón", "macarrones", "salmorejo", "piña", "fabada", "Shakira", "Bisbal", "Nadal", "Superman", "Papá Noel", "Batman", "Mario Bros", "Bob Esponja", "Pocahontas", "Spider-Man", "Rosalía", "Messi", "astronauta", "fontanero", "bombero", "pirata", "vampiro", "sirena", "fantasma", "dinosaurio", "volcán", "pirámide", "castillo", "faro", "cohete", "submarino", "helicóptero", "tractor", "iglú", "laberinto", "unicornio", "cactus", "palmera", "arcoíris"];
 const track=(id,name)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'partida-'+id,title:'Partida: '+name,event:true})}catch(e){}};
@@ -217,7 +217,9 @@ let AC=null;
 const click=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[[2400,0],[1300,.045]].forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.12,t+d+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d+.035);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+.04)})}catch(e){}};
 document.addEventListener('click',e=>{if(e.target.closest('button,a.game,.btn'))click()},true);
 const confetti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#fx'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;const cs=['#e0b24f','#f6d68a','#fff4d6','#c8892a'];const ps=Array.from({length:140},()=>({x:Math.random()*W,y:-20-Math.random()*H*.6,w:6+Math.random()*6,h:3+Math.random()*4,v:2+Math.random()*3,r:Math.random()*6,s:(Math.random()-.5)*.3,d:(Math.random()-.5)*1.2,c:cs[Math.random()*4|0]}));const t0=performance.now();const f=t=>{x.clearRect(0,0,W,H);ps.forEach(p=>{p.y+=p.v;p.x+=p.d+Math.sin((t+p.r*100)/300);p.r+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});if(t-t0<3200)requestAnimationFrame(f);else x.clearRect(0,0,W,H)};requestAnimationFrame(f)};
-function go(v){S.view=v;clearTimeout(timer);render();window.scrollTo(0,0)}
+const GV=/^(pa|lb)/;
+function saveGame(){try{if(GV.test(S.view)&&S.view!=='lbroles'&&!['paend','lbend'].includes(S.view))localStorage.setItem('sdm_game',JSON.stringify({game:S.game,view:S.view,pa:S.pa,lb:S.lb}));else if(['paend','lbend'].includes(S.view))localStorage.removeItem('sdm_game')}catch(e){}}
+function go(v){S.view=v;clearTimeout(timer);render();saveGame();window.scrollTo(0,0)}
 
 function paMission(i,btn){const A=S.pa,t=A.tgt[i];return `
   <div class="center">${AV(S.avs[i],'m')}<div class="who big" style="font-size:26px">${esc(S.players[i])}</div></div>
@@ -233,14 +235,14 @@ function paDeal(){const A=S.pa;const al=A.alive.map((v,j)=>v?j:-1).filter(j=>j>=
   A.order=shuffle(al);A.turn=0;A.shown=false}
 function paNewMission(h){const A=S.pa;const others=A.alive.map((v,j)=>v&&j!==h?j:-1).filter(j=>j>=0);A.tgt[h]=others[Math.random()*others.length|0];
   let pool=PWORDS.filter(w=>!A.used.includes(w));if(!pool.length)pool=PWORDS;const w=pool[Math.random()*pool.length|0];A.word[h]=w;A.used.push(w)}
-function paStart(){track('palabra-asesina','Palabra Asesina');S.avs=S.avs.map(x=>x||freeAv());save();const n=S.players.length;
+function paStart(){S.saved=null;track('palabra-asesina','Palabra Asesina');S.avs=S.avs.map(x=>x||freeAv());save();const n=S.players.length;
   S.pa={shot:!!S.pashot,tgt:Array(n),word:Array(n),used:[],chg:Array(n).fill(3),alive:Array(n).fill(true),score:Array(n).fill(0),order:[],turn:0,shown:false,log:[],me:null,acc:null,round:1};
   paDeal();go('pa1')}
-function paElim(x,text){const A=S.pa;A.alive[x]=false;A.log.push(text);A.dead=x;
+function paElim(x,text){const A=S.pa;A.wasGone=!!A.gone;A.gone=false;A.alive[x]=false;A.log.push(text);A.dead=x;
   const left=A.alive.filter(Boolean).length;if(left<=1){go('paend');confetti();return}
   A.round++;paDeal();go('pamsg')}
 function paShot(drinker,newM,text){const A=S.pa;A.log.push(text);A.dead=drinker;A.heir=newM;A.shown=false;if(newM!=null)paNewMission(newM);go('pashotv')}
-function lbStart(){track('impostor-lobo','Impostor Lobo');S.avs=S.avs.map(x=>x||freeAv());save();
+function lbStart(){S.saved=null;track('impostor-lobo','Impostor Lobo');S.avs=S.avs.map(x=>x||freeAv());save();
   const n=S.players.length,c=S.cfg;const deck=Array(c.wolves).fill('lobo');OPT.forEach(o=>{if(c[o[0]])deck.push(o[0])});while(deck.length<n)deck.push('campesino');
   const roles=shuffle(deck);const wp=WORDS[Math.random()*WORDS.length|0];
   let order=shuffle([...Array(n).keys()]);const li=roles.indexOf('ladron');if(li>=0)order=order.filter(x=>x!==li).concat(li);
@@ -266,6 +268,7 @@ const V={
 home(){return `
   <div class="hero"><img src="logo.png" alt="Logo de El Sótano de María: bombilla con una M dorada"></div>
   <h1 style="color:var(--ink)">El Sótano de <em>María</em></h1>
+  ${S.saved?`<div class="card" style="text-align:center;display:grid;gap:10px"><p style="margin:0">Tienes una partida a medias de <b>${(GAMES.find(g=>g.id===S.saved.game)||{}).name||'un juego'}</b>.</p><button class="btn" id="resume">Continuar partida</button><button class="btn ghost" id="discard" style="min-height:44px">Descartarla</button></div>`:''}
   <p class="lead">¿Qué quieres hacer?</p>
   <div class="games">
     <div class="peek r">${AV('zorro')}<button class="game" data-go="hub"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div><div><b>Jugar</b><span>Elige un juego para vuestra quedada.</span></div></button></div>
@@ -338,11 +341,12 @@ pagame(){const A=S.pa,left=A.alive.filter(Boolean).length;return `
   <button class="btn" data-go="pakill">Alguien ha dicho la palabra</button>
   ${A.shot||left>3?'<button class="btn ghost" data-go="paacc">Alguien ha dicho «palabra asesina»</button>':''}
   <button class="btn ghost" data-go="pawho">Mi misión</button>
+  <button class="btn ghost" data-go="paleave" style="min-height:44px;font-size:15px;box-shadow:none">Alguien se va</button>
   ${A.shot?'<button class="btn ghost" id="pafin">Terminar partida</button>':''}`},
-pawho(){const A=S.pa;return `<h2>¿Quién eres?</h2><p class="lead" style="text-align:left">Toca tu nombre para ver tu misión. Que no mire nadie.</p>
+pawho(){const A=S.pa;return `<h2>¿Quién eres?</h2><p class="lead" style="text-align:left">Toca <b>tu</b> nombre para ver tu misión. Nada de cotillear la de otros. Que no mire nadie.</p>
   <div class="list">${S.players.map((q,j)=>A.alive[j]?`<button data-me="${j}">${P(j)}<span>${esc(q)}</span></button>`:'').join('')}</div>
   <div class="spacer"></div><button class="btn ghost" data-go="pagame">Volver</button>`},
-pamine(){return paMission(S.pa.me,`<button class="btn" data-go="pagame">Ocultar</button>`)},
+pamine(){clearTimeout(timer);timer=setTimeout(()=>{if(S.view==='pamine')go('pagame')},10000);return `<p class="hint" style="color:var(--gold2);font-weight:700">Solo tu misión, ¿vale? Se oculta sola en 10 segundos.</p>`+paMission(S.pa.me,`<button class="btn" data-go="pagame">Ocultar</button>`)},
 pakill(){const A=S.pa;return `<h2>¿Quién ha caído?</h2><p class="lead" style="text-align:left">Toca a quien ha dicho la palabra prohibida.</p>
   <div class="list">${S.players.map((q,j)=>A.alive[j]&&A.tgt.some((t,k)=>A.alive[k]&&t===j)?`<button data-kill="${j}">${P(j)}<span>${esc(q)}</span></button>`:'').join('')}</div>
   <div class="spacer"></div><button class="btn ghost" data-go="pagame">Volver</button>`},
@@ -354,8 +358,16 @@ paacc(){const A=S.pa;return A.acc==null?`<h2>¿Quién acusa?</h2><p class="lead"
   <div class="spacer"></div><button class="btn ghost" id="paccback">Volver</button>`},
 pakhunt(){const A=S.pa,x=A.killx;return `<h2>¿Quién se la ha hecho decir?</h2><p class="lead" style="text-align:left">Varios iban a por ${esc(S.players[x])}. ¿Quién tenía esa palabra?</p>
   <div class="list">${A.alive.map((v,j)=>v&&A.tgt[j]===x?`<button data-khunt="${j}">${P(j)}<span>${esc(S.players[j])}</span></button>`:'').join('')}</div>`},
+paconf(){const A=S.pa,c=A.conf;if(!c)return V.pagame();let q;
+  if(c.k==='kill')q=`<div class="center">${AV(S.avs[c.x],'l')}</div><p class="lead">¿<b>${esc(S.players[c.x])}</b> ha dicho de verdad esta palabra?</p><div class="card q"><small>La palabra</small>${esc(A.word[c.h])}</div><p class="hint">Vale en plural o diminutivo, pero no palabras derivadas.</p>`;
+  else if(c.k==='acc')q=`<div class="center" style="display:flex;justify-content:center;gap:14px">${AV(S.avs[c.a],'m')}${AV(S.avs[c.y],'m')}</div><p class="lead"><b>${esc(S.players[c.a])}</b> dice que <b>${esc(S.players[c.y])}</b> va a por él o ella. ¿Seguro?</p><p class="hint">Si se equivoca, ${A.shot?'bebe':'queda fuera'} quien acusa.</p>`;
+  else q=`<div class="center">${AV(S.avs[c.x],'l')}</div><p class="lead">¿<b>${esc(S.players[c.x])}</b> se va? Saldrá de la partida y se repartirán misiones nuevas.</p>`;
+  return `<div class="spacer"></div>${q}<div class="spacer"></div><button class="btn" id="confyes">Sí</button><button class="btn ghost" id="confno">No, me he equivocado</button>`},
+paleave(){const A=S.pa;return `<h2>¿Quién se va?</h2>
+  <div class="list">${S.players.map((q,j)=>A.alive[j]?`<button data-leave="${j}">${P(j)}<span>${esc(q)}</span></button>`:'').join('')}</div>
+  <div class="spacer"></div><button class="btn ghost" data-go="pagame">Volver</button>`},
 pamsg(){const A=S.pa;return `<div class="spacer"></div>
-  <div class="center">${AV(S.avs[A.dead],'l')}<h1>${esc(S.players[A.dead])} queda fuera</h1></div>
+  <div class="center">${AV(S.avs[A.dead],'l')}<h1>${esc(S.players[A.dead])} ${A.wasGone?'se ha ido':'queda fuera'}</h1></div>
   <div class="card" style="text-align:center"><p class="lead" style="margin:0">Empieza la ronda ${A.round}: todos los que seguís tenéis víctima y palabra nuevas. Nadie sabe quién va a por quién.</p></div>
   <div class="spacer"></div><button class="btn" data-go="pa1">Repartir nuevas misiones</button>`},
 pashotv(){const A=S.pa,h=A.heir;if(h==null||!A.shown)return `<div class="spacer"></div>
@@ -458,8 +470,8 @@ lbend(){const L=S.lb,pw=L.win==='pueblo';return `
   <button class="btn ghost" data-go="setup">Cambiar jugadores</button>`},
 pick(){const i=S.picking;return `
   <h2>${esc(S.players[i]||'')}, elige tu animal</h2>
-  <div class="grid">${AVATARS.map(a=>{const o=S.avs.indexOf(a.id);const t=o>=0&&o!==i;return `<button data-av="${a.id}" class="${S.avs[i]===a.id?'on':t?'taken':''}" ${t?'disabled':''}>${AV(a.id,'m')}${a.n}</button>`}).join('')}</div>
-  <p class="hint">Los apagados ya los tiene otro jugador.</p>`},
+  <div class="grid">${AVATARS.map(a=>{const o=S.avs.indexOf(a.id);const fr=AVATARS.some(b=>!S.avs.includes(b.id));const t=fr&&o>=0&&o!==i;return `<button data-av="${a.id}" class="${S.avs[i]===a.id?'on':t?'taken':''}" ${t?'disabled':''}>${AV(a.id,'m')}${a.n}</button>`}).join('')}</div>
+  <p class="hint">${AVATARS.some(b=>!S.avs.includes(b.id))?'Los apagados ya los tiene otro jugador.':'Ya están todos cogidos: puedes repetir.'}</p>`},
 pass(){const r=S.round;const p=S.players[r.order[r.turn]];
   if(!r.shown)return `
   <p class="hint">Jugador ${r.turn+1} de ${S.players.length}</p>
@@ -517,7 +529,7 @@ end(){const r=S.round;const names=r.imps.map(i=>S.players[i]);const caught=r.imp
   <button class="btn ghost" data-go="setup">Cambiar jugadores</button>`}
 };
 
-function render(){app.innerHTML=V[S.view]();const t=$('#toHub');if(t)t.style.visibility=S.view==='home'?'hidden':'';bind()}
+function render(){app.innerHTML=V[S.view]();if(GV.test(S.view))saveGame();const t=$('#toHub');if(t)t.style.visibility=S.view==='home'?'hidden':'';bind()}
 function runCount(after){
   go('count');let n=3;buzz(60);
   const tick=()=>{n--;if(n>0){$('#num').textContent=n;$('#num').style.animation='none';void $('#num').offsetWidth;$('#num').style.animation='';buzz(60);timer=setTimeout(tick,900)}else{buzz([200,80,200]);after()}};
@@ -526,7 +538,7 @@ function runCount(after){
 function bind(){
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   app.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{S.game=b.dataset.game;go('info')});
-  const f=$('#add');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#name').value.trim();if(v&&S.players.length<12&&!S.players.includes(v)){S.players.push(v);S.avs.push(null);S.picking=S.players.length-1;save();go('pick');return}render();$('#name').focus()}}
+  const f=$('#add');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#name').value.trim();if(v&&S.players.length<(S.game==='palabra-asesina'?20:12)&&!S.players.includes(v)){S.players.push(v);S.avs.push(null);S.picking=S.players.length-1;save();go('pick');return}render();$('#name').focus()}}
   app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.players.splice(+b.dataset.del,1);S.avs.splice(+b.dataset.del,1);save();render()});
   ['secret','previa','two','pashot'].forEach(k=>{const el=$('#'+k);if(el)el.onchange=()=>{S[k]=el.checked;save()}});
   app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.picking=+b.dataset.pick;go('pick')});
@@ -545,24 +557,32 @@ function bind(){
   app.querySelectorAll('[data-steal]').forEach(b=>b.onclick=()=>{const i=L.order[L.turn],j=+b.dataset.steal;L.stole=j;L.thief=i;L.roles[i]=L.roles[j];L.roles[j]='robado';render()});
   const ns=$('#nosteal');if(ns)ns.onclick=()=>{const i=L.order[L.turn];L.roles[i]='campesino';L.stole=-1;L.shown=false;L.turn++;if(L.turn>=S.players.length){L.turn=0;L.order=shuffle(L.order);go('lbdawn')}else render()};
   app.querySelectorAll('[data-shoot]').forEach(b=>b.onclick=()=>{const k=+b.dataset.shoot;L.alive[k]=false;L.last=k;L.shot=true;go('lbout')});
+  const rs=$('#resume');if(rs)rs.onclick=()=>{const g=S.saved;S.saved=null;S.game=g.game;S.pa=g.pa;S.lb=g.lb;let v=g.view;
+    if(S.pa){S.pa.shown=false;S.pa.conf=null;S.pa.acc=null;if(['pamine','pawho','paconf','pakill','paacc','paleave'].includes(v))v='pagame'}
+    if(S.lb){S.lb.shown=false}
+    go(V[v]?v:(S.pa?'pagame':'lbday'))};
+  const ds=$('#discard');if(ds)ds.onclick=()=>{S.saved=null;try{localStorage.removeItem('sdm_game')}catch(e){}render()};
   const A=S.pa;
   const ps=$('#pashow');if(ps)ps.onclick=()=>{A.shown=true;render()};
   const pn=$('#panext');if(pn)pn.onclick=()=>{A.shown=false;A.turn++;if(A.turn>=A.order.length)go('pagame');else render()};
   app.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{A.me=+b.dataset.me;go('pamine')});
   app.querySelectorAll('[data-kill]').forEach(b=>b.onclick=()=>{const x=+b.dataset.kill;const hs=A.alive.map((v,j)=>v&&A.tgt[j]===x?j:-1).filter(j=>j>=0);
     if(hs.length>1&&A.pick==null){A.killx=x;go('pakhunt');return}
-    const h=A.pick!=null?A.pick:hs[0];A.pick=null;
-    if(A.shot){A.score[h]++;paShot(x,h,`${esc(S.players[x])} dijo «${esc(A.word[h])}»: chupito, y punto para ${esc(S.players[h])}`)}
-    else paElim(x,`${esc(S.players[x])} dijo «${esc(A.word[h])}» y cayó a manos de ${esc(S.players[h])}`)});
-  app.querySelectorAll('[data-khunt]').forEach(b=>b.onclick=()=>{const h=+b.dataset.khunt,x=A.killx;if(A.shot){A.score[h]++;paShot(x,h,`${esc(S.players[x])} dijo «${esc(A.word[h])}»: chupito, y punto para ${esc(S.players[h])}`)}else paElim(x,`${esc(S.players[x])} dijo «${esc(A.word[h])}» y cayó a manos de ${esc(S.players[h])}`)});
+    A.conf={k:'kill',x,h:hs[0]};go('paconf')});
+  app.querySelectorAll('[data-khunt]').forEach(b=>b.onclick=()=>{A.conf={k:'kill',x:A.killx,h:+b.dataset.khunt};go('paconf')});
+  const cy=$('#confyes');if(cy)cy.onclick=()=>{const c=A.conf;A.conf=null;
+    if(c.k==='kill'){const x=c.x,h=c.h;if(A.shot){A.score[h]++;paShot(x,h,`${esc(S.players[x])} dijo «${esc(A.word[h])}»: chupito, y punto para ${esc(S.players[h])}`)}else paElim(x,`${esc(S.players[x])} dijo «${esc(A.word[h])}» y cayó a manos de ${esc(S.players[h])}`)}
+    else if(c.k==='acc'){const a=c.a,y=c.y,ok=A.tgt[y]===a;
+      if(A.shot){if(ok){A.score[a]++;paShot(y,y,`${esc(S.players[a])} pilló a ${esc(S.players[y])}: chupito para ${esc(S.players[y])} y punto para ${esc(S.players[a])}`)}else paShot(a,null,`${esc(S.players[a])} acusó a ${esc(S.players[y])} y se equivocó: chupito`)}
+      else if(ok)paElim(y,`${esc(S.players[a])} pilló a ${esc(S.players[y])} con «palabra asesina»`);
+      else paElim(a,`${esc(S.players[a])} acusó a ${esc(S.players[y])} y se equivocó`)}
+    else if(c.k==='leave'){A.gone=true;paElim(c.x,`${esc(S.players[c.x])} se fue a casa`)}};
+  const cn=$('#confno');if(cn)cn.onclick=()=>{A.conf=null;go('pagame')};
+  app.querySelectorAll('[data-leave]').forEach(b=>b.onclick=()=>{A.conf={k:'leave',x:+b.dataset.leave};go('paconf')});
   const pf=$('#pafin');if(pf)pf.onclick=()=>{go('paend');confetti()};
   app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{A.acc=+b.dataset.acc;render()});
   const pb=$('#paccback');if(pb)pb.onclick=()=>{A.acc=null;render()};
-  app.querySelectorAll('[data-accd]').forEach(b=>b.onclick=()=>{const a=A.acc,y=+b.dataset.accd;A.acc=null;
-    const ok=A.tgt[y]===a;
-    if(A.shot){if(ok){A.score[a]++;paShot(y,y,`${esc(S.players[a])} pilló a ${esc(S.players[y])}: chupito para ${esc(S.players[y])} y punto para ${esc(S.players[a])}`)}else paShot(a,null,`${esc(S.players[a])} acusó a ${esc(S.players[y])} y se equivocó: chupito`)}
-    else if(ok)paElim(y,`${esc(S.players[a])} pilló a ${esc(S.players[y])} con «palabra asesina»`);
-    else paElim(a,`${esc(S.players[a])} acusó a ${esc(S.players[y])} y se equivocó`)});
+  app.querySelectorAll('[data-accd]').forEach(b=>b.onclick=()=>{A.conf={k:'acc',a:A.acc,y:+b.dataset.accd};A.acc=null;go('paconf')});
   const pc=$('#pachg');if(pc)pc.onclick=()=>{const i=+pc.dataset.who;if(A.chg[i]<=0)return;let pool=PWORDS.filter(w=>!A.used.includes(w));if(!pool.length)pool=PWORDS.filter(w=>w!==A.word[i]);const w=pool[Math.random()*pool.length|0];A.used.push(w);A.word[i]=w;A.chg[i]--;render()};
   const hs=$('#heirshow');if(hs)hs.onclick=()=>{A.shown=true;render()};
   const pg=$('#paagain');if(pg)pg.onclick=paStart;
@@ -581,7 +601,9 @@ function bind(){
 }
 $('#toHub').onclick=()=>{if(S.view!=='count')go('home')};
 const h=window.claude?.hot;
-const start=d=>{if(d&&d.players){S.players=d.players;S.avs=d.avs||S.avs;S.secret=d.secret;S.previa=d.previa;S.two=d.two}S.view='home';S.round=null;render()};
+const start=d=>{if(d&&d.players){S.players=d.players;S.avs=d.avs||S.avs;S.secret=d.secret;S.previa=d.previa;S.two=d.two}S.view='home';S.round=null;
+  try{const g=JSON.parse(localStorage.getItem('sdm_game')||'null');if(g&&(g.pa||g.lb))S.saved=g}catch(e){}
+  render()};
 h?.snapshot?.(()=>S);
 h?.ready?h.ready(start):start(h?.data??{});
 }
