@@ -230,9 +230,9 @@ function paStart(){S.avs=S.avs.map(x=>x||freeAv());save();const n=S.players.leng
   const cyc=shuffle([...Array(n).keys()]);const tgt=Array(n),hunter=Array(n);cyc.forEach((p,k)=>{const t=cyc[(k+1)%n];tgt[p]=t;hunter[t]=p});
   const ws=shuffle(PWORDS).slice(0,n);
   S.pa={tgt,hunter,word:ws,used:ws.slice(),chg:Array(n).fill(3),alive:Array(n).fill(true),order:shuffle([...Array(n).keys()]),turn:0,shown:false,log:[],me:null,msg:'',acc:null};go('pa1')}
-function paElim(x,text){const A=S.pa;A.alive[x]=false;const h=A.hunter[x],t=A.tgt[x];A.tgt[h]=t;A.word[h]=A.word[x];A.hunter[t]=h;A.log.push(text);
+function paElim(x,text,pub){S.pa.pub=!!pub;const A=S.pa;A.alive[x]=false;const h=A.hunter[x],t=A.tgt[x];A.tgt[h]=t;A.word[h]=A.word[x];A.hunter[t]=h;A.log.push(text);
   const left=A.alive.filter(Boolean).length;if(left<=1){go('paend');confetti();return}
-  A.msg=`Quien tuviera a <b>${esc(S.players[x])}</b> de víctima: mira tu nueva misión en «Mi misión».`;go('pamsg')}
+  A.heir=h;A.dead=x;A.shown=false;go(A.pub?'paheir':'pamsg')}
 function lbStart(){S.avs=S.avs.map(x=>x||freeAv());save();
   const n=S.players.length,c=S.cfg;const deck=Array(c.wolves).fill('lobo');OPT.forEach(o=>{if(c[o[0]])deck.push(o[0])});while(deck.length<n)deck.push('campesino');
   const roles=shuffle(deck);const wp=WORDS[Math.random()*WORDS.length|0];
@@ -333,7 +333,17 @@ paacc(){const A=S.pa;return A.acc==null?`<h2>¿Quién acusa?</h2><p class="lead"
   <div class="center">${AV(S.avs[A.acc],'m')}<b>${esc(S.players[A.acc])} acusa a…</b></div>
   <div class="list">${S.players.map((q,j)=>A.alive[j]&&j!==A.acc?`<button data-accd="${j}">${P(j)}<span>${esc(q)}</span></button>`:'').join('')}</div>
   <div class="spacer"></div><button class="btn ghost" id="paccback">Volver</button>`},
-pamsg(){return `<div class="spacer"></div><div class="card" style="text-align:center"><p class="lead" style="margin:0">${S.pa.msg}</p></div><div class="spacer"></div><button class="btn" data-go="pagame">Seguir jugando</button>`},
+pamsg(){const A=S.pa;return `<div class="spacer"></div>
+  <div class="center">${AV(S.avs[A.dead],'l')}<h1>${esc(S.players[A.dead])} queda fuera</h1></div>
+  <div class="card" style="text-align:center"><p class="lead" style="margin:0">Quien tuviera a <b>${esc(S.players[A.dead])}</b> como víctima se queda con su misión. Sin decir nada, que coja el móvil cuando nadie mire y lo vea en «Mi misión».</p></div>
+  <div class="spacer"></div><button class="btn" data-go="pagame">Seguir jugando</button>`},
+paheir(){const A=S.pa,h=A.heir;if(!A.shown)return `<div class="spacer"></div>
+  <div class="center">${AV(S.avs[A.dead],'m')}<b>${esc(S.players[A.dead])} queda fuera</b></div>
+  <p class="lead">Ahora ${esc(S.players[h])} se queda con su víctima y su palabra. Pásale el móvil a</p>
+  <div class="center">${AV(S.avs[h],'l')}<div class="who big">${esc(S.players[h])}</div></div>
+  <div class="spacer"></div>
+  <button class="reveal" id="heirshow">Toca para ver tu nueva misión<br><span style="font-size:15px;color:var(--mute);font-weight:600">Que no mire nadie más</span></button>`;
+  return paMission(h,`<button class="btn" data-go="pagame">Ocultar y seguir jugando</button>`)},
 paend(){const A=S.pa,w=A.alive.indexOf(true);return `
   <div class="verdict"><p class="lead">Último superviviente</p><div class="center">${AV(S.avs[w],'l')}</div><h1>¡Gana ${esc(S.players[w])}!</h1></div>
   <div class="card"><b>Las bajas</b><ol style="margin:8px 0 0;padding-left:20px;display:grid;gap:6px">${A.log.map(l=>`<li>${l}</li>`).join('')}</ol></div>
@@ -511,13 +521,14 @@ function bind(){
   const ps=$('#pashow');if(ps)ps.onclick=()=>{A.shown=true;render()};
   const pn=$('#panext');if(pn)pn.onclick=()=>{A.shown=false;A.turn++;if(A.turn>=S.players.length)go('pagame');else render()};
   app.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{A.me=+b.dataset.me;go('pamine')});
-  app.querySelectorAll('[data-kill]').forEach(b=>b.onclick=()=>{const x=+b.dataset.kill;paElim(x,`${esc(S.players[x])} dijo «${esc(A.word[A.hunter[x]])}» y cayó a manos de ${esc(S.players[A.hunter[x]])}`)});
+  app.querySelectorAll('[data-kill]').forEach(b=>b.onclick=()=>{const x=+b.dataset.kill;paElim(x,`${esc(S.players[x])} dijo «${esc(A.word[A.hunter[x]])}» y cayó a manos de ${esc(S.players[A.hunter[x]])}`,true)});
   app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{A.acc=+b.dataset.acc;render()});
   const pb=$('#paccback');if(pb)pb.onclick=()=>{A.acc=null;render()};
   app.querySelectorAll('[data-accd]').forEach(b=>b.onclick=()=>{const a=A.acc,y=+b.dataset.accd;A.acc=null;
     if(A.hunter[a]===y)paElim(y,`${esc(S.players[a])} pilló a ${esc(S.players[y])} con «palabra asesina»`);
     else paElim(a,`${esc(S.players[a])} acusó a ${esc(S.players[y])} y se equivocó`)});
   const pc=$('#pachg');if(pc)pc.onclick=()=>{const i=+pc.dataset.who;if(A.chg[i]<=0)return;let pool=PWORDS.filter(w=>!A.used.includes(w));if(!pool.length)pool=PWORDS.filter(w=>w!==A.word[i]);const w=pool[Math.random()*pool.length|0];A.used.push(w);A.word[i]=w;A.chg[i]--;render()};
+  const hs=$('#heirshow');if(hs)hs.onclick=()=>{A.shown=true;render()};
   const pg=$('#paagain');if(pg)pg.onclick=paStart;
   const ls=$('#lbshow');if(ls)ls.onclick=()=>{L.shown=true;render()};
   app.querySelectorAll('[data-love]').forEach(b=>b.onclick=()=>{const j=+b.dataset.love;const k=L.pickL.indexOf(j);if(k>=0)L.pickL.splice(k,1);else if(L.pickL.length<2)L.pickL.push(j);render()});
