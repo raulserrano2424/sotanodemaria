@@ -196,6 +196,7 @@ GAMES.push({id:'palabra-asesina',name:'Palabra Asesina',icon:'<svg viewBox="0 0 
  rules:['Apuntad los nombres. De 4 a 20 personas.','Pasaos el móvil: a cada uno le toca en secreto una víctima y una palabra.','Durante la cena, consigue que tu víctima diga tu palabra. Si la dice, queda fuera y empieza otra ronda: todos los que seguís recibís víctima y palabra nuevas.','Disimula: si tu víctima se da cuenta de que vas a por ella, te dice «palabra asesina» y el eliminado eres tú. Si acusa a quien no es, la eliminada es ella.','Cuando quedéis 3, ya no se puede decir «palabra asesina».','Gana el último que quede vivo. Dejad el móvil en la mesa: sirve para apuntar las bajas y para volver a mirar tu misión.','Modo chupito: nadie queda fuera. Quien dice la palabra bebe, quien se la hizo decir suma un punto y recibe misión nueva. Gana quien más puntos tenga al terminar.'],
  hint:'Las palabras ya las pone la app: animales, películas, ciudades, objetos, comida, famosos… Si no te gusta la tuya, puedes cambiarla 3 veces en toda la partida.'});
 const PWORDS=["jirafa", "pingüino", "canguro", "tiburón", "cocodrilo", "murciélago", "pulpo", "camello", "hipopótamo", "mapache", "flamenco", "tortuga", "Titanic", "Shrek", "Frozen", "Torrente", "Gladiator", "Avatar", "Matrix", "Jumanji", "Grease", "Rocky", "Tiburón", "Mamma Mia", "Toy Story", "El Rey León", "Harry Potter", "Star Wars", "París", "Londres", "Nueva York", "Tokio", "Roma", "Cádiz", "Benidorm", "Marbella", "Ibiza", "Las Vegas", "Venecia", "Lisboa", "Salamanca", "Tenerife", "Berlín", "Cancún", "paraguas", "linterna", "chancla", "tijeras", "sacacorchos", "microondas", "calcetín", "mando a distancia", "cepillo de dientes", "mochila", "cargador", "almohada", "bufanda", "táper", "espejo", "maleta", "brújula", "telescopio", "trampolín", "peluca", "sombrero", "hamaca", "escoba", "globo", "termómetro", "acordeón", "croqueta", "gazpacho", "aguacate", "sushi", "churros", "kétchup", "mayonesa", "pistacho", "sandía", "aceituna", "polvorón", "turrón", "macarrones", "salmorejo", "piña", "fabada", "Shakira", "Bisbal", "Nadal", "Superman", "Papá Noel", "Batman", "Mario Bros", "Bob Esponja", "Pocahontas", "Spider-Man", "Rosalía", "Messi", "astronauta", "fontanero", "bombero", "pirata", "vampiro", "sirena", "fantasma", "dinosaurio", "volcán", "pirámide", "castillo", "faro", "cohete", "submarino", "helicóptero", "tractor", "iglú", "laberinto", "unicornio", "cactus", "palmera", "arcoíris"];
+const track=(id,name)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'partida-'+id,title:'Partida: '+name,event:true})}catch(e){}};
 const G=()=>GAMES.find(g=>g.id===S.game)||GAMES[0];
 const WORDS=[["Johnny Depp","Pirata"],["Shakira","Cadera"],["Messi","Pulga"],["Harry Potter","Cicatriz"],["Titanic","Iceberg"],["Navidad","Calcetín"],["Playa","Cangrejo"],["Boda","Arroz"],["Feria","Farolillo"],["Hospital","Bata"],["Cine","Butaca"],["Pizza","Horno"],["Café","Mañana"],["Discoteca","Portero"],["Avión","Maleta"],["Gimnasio","Sudor"],["Supermercado","Carrito"],["Netflix","Sofá"],["Instagram","Filtro"],["Cumpleaños","Vela"],["Fútbol","Domingo"],["Colegio","Recreo"],["Madrid","Oso"],["Sevilla","Naranja"],["Granada","Nieve"],["Torre Eiffel","Hierro"],["Mercadona","Hacendado"],["Bob Esponja","Piña"],["Spider-Man","Telaraña"],["Rosalía","Uñas"],["Michael Jackson","Guante"],["Cristiano Ronaldo","Siuuu"],["Lotería","Calvo"],["Roscón de Reyes","Haba"],["Paella","Valencia"],["Tortilla","Cebolla"],["Selectividad","Nervios"],["Resaca","Ibuprofeno"],["Mudanza","Cajas"],["Dentista","Miedo"],["Camping","Mosquito"],["Vacaciones","Agosto"]];
 const ROLE={lobo:{n:'Lobo',d:'Eres uno de los impostores.'},cupido:{n:'Cupido',d:'Esta noche eliges a dos enamorados.'},vidente:{n:'Vidente',d:'Esta noche puedes mirar la carta de alguien.'},cazador:{n:'Cazador',d:'Si te echan, disparas y te llevas a alguien contigo.'},ladron:{n:'Ladrón',d:'Esta noche puedes cambiar tu carta por la de otro jugador.'},tonto:{n:'Tonto del pueblo',d:'Si el pueblo te vota, no te vas: solo pierdes el voto.'},campesino:{n:'Campesino',d:'Esta noche duermes tranquilo.'},robado:{n:'Campesino',d:''}};
@@ -232,14 +233,14 @@ function paDeal(){const A=S.pa;const al=A.alive.map((v,j)=>v?j:-1).filter(j=>j>=
   A.order=shuffle(al);A.turn=0;A.shown=false}
 function paNewMission(h){const A=S.pa;const others=A.alive.map((v,j)=>v&&j!==h?j:-1).filter(j=>j>=0);A.tgt[h]=others[Math.random()*others.length|0];
   let pool=PWORDS.filter(w=>!A.used.includes(w));if(!pool.length)pool=PWORDS;const w=pool[Math.random()*pool.length|0];A.word[h]=w;A.used.push(w)}
-function paStart(){S.avs=S.avs.map(x=>x||freeAv());save();const n=S.players.length;
+function paStart(){track('palabra-asesina','Palabra Asesina');S.avs=S.avs.map(x=>x||freeAv());save();const n=S.players.length;
   S.pa={shot:!!S.pashot,tgt:Array(n),word:Array(n),used:[],chg:Array(n).fill(3),alive:Array(n).fill(true),score:Array(n).fill(0),order:[],turn:0,shown:false,log:[],me:null,acc:null,round:1};
   paDeal();go('pa1')}
 function paElim(x,text){const A=S.pa;A.alive[x]=false;A.log.push(text);A.dead=x;
   const left=A.alive.filter(Boolean).length;if(left<=1){go('paend');confetti();return}
   A.round++;paDeal();go('pamsg')}
 function paShot(drinker,newM,text){const A=S.pa;A.log.push(text);A.dead=drinker;A.heir=newM;A.shown=false;if(newM!=null)paNewMission(newM);go('pashotv')}
-function lbStart(){S.avs=S.avs.map(x=>x||freeAv());save();
+function lbStart(){track('impostor-lobo','Impostor Lobo');S.avs=S.avs.map(x=>x||freeAv());save();
   const n=S.players.length,c=S.cfg;const deck=Array(c.wolves).fill('lobo');OPT.forEach(o=>{if(c[o[0]])deck.push(o[0])});while(deck.length<n)deck.push('campesino');
   const roles=shuffle(deck);const wp=WORDS[Math.random()*WORDS.length|0];
   let order=shuffle([...Array(n).keys()]);const li=roles.indexOf('ladron');if(li>=0)order=order.filter(x=>x!==li).concat(li);
@@ -249,7 +250,7 @@ function lbCheck(){const L=S.lb;const wl=L.roles.filter((r,j)=>r==='lobo'&&L.ali
   if(wl===0){L.win='pueblo';go('lbend');confetti();return}
   if(wl>=ot){L.win='lobos';L.why='Los lobos ya son tantos como el resto';go('lbend');return}
   L.day++;go('lbday')}
-function newRound(){S.avs=S.avs.map(x=>x||freeAv());save();
+function newRound(){if(S.round==null||S.view==='setup')track('a-la-de-tres','A la de tres');S.avs=S.avs.map(x=>x||freeAv());save();
   if(S.used.length>=PAIRS.length)S.used=[];
   let i;do{i=Math.random()*PAIRS.length|0}while(S.used.includes(i));
   S.used.push(i);
@@ -272,7 +273,17 @@ home(){return `
     <div class="peek l">${AV('pollito')}<a class="game" href="https://www.instagram.com/sotanodemaria/"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 21h6v-1.5H9zM12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="currentColor"/></svg></div><div><b>Propón un juego</b><span>Escríbenos por Instagram y lo probamos.</span></div></a></div>
   </div>
   <div class="spacer"></div>
-  <p class="hint">Guárdalo hoy, juégalo esta noche.</p>`},
+  <p class="hint">Guárdalo hoy, juégalo esta noche.</p>
+  <p class="hint" style="margin-top:-8px"><a href="#" data-go="privacy" style="color:var(--mute)">Privacidad</a></p>`},
+privacy(){return `
+  <button class="back" data-go="home">‹ Inicio</button>
+  <h2>Privacidad</h2>
+  <div class="card" style="display:grid;gap:12px;font-size:16px">
+    <p>Esta web es de El Sótano de María. Aquí no hace falta registrarse, no pedimos datos personales y no usamos cookies.</p>
+    <p><b>Los nombres y los animales</b> que elegís para jugar se guardan solo en vuestro móvil, para que no tengáis que escribirlos otra vez. No nos llegan a nosotros.</p>
+    <p><b>Contamos las visitas de forma anónima</b> con GoatCounter: cuántas personas entran, desde qué tipo de dispositivo y a qué juegos se juega. No sabemos quién sois ni guardamos nada que os identifique.</p>
+    <p>Si tienes cualquier duda, escríbenos por Instagram a @sotanodemaria.</p>
+  </div>`},
 hub(){return `
   <button class="back" data-go="home">‹ Inicio</button>
   <h2>Elige juego</h2>
@@ -575,5 +586,6 @@ h?.snapshot?.(()=>S);
 h?.ready?h.ready(start):start(h?.data??{});
 }
 </script>
+<script data-goatcounter="https://sotanodemaria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
