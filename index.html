@@ -186,20 +186,21 @@ const GAMES=[
  lead:'Todos tienen la misma pregunta sobre la gente de la mesa. Todos menos uno. A la de tres, señaláis. ¿Quién tenía la otra?',
  rules:['Apuntad los nombres. De 4 a 12 personas.','Pasaos el móvil: cada uno ve su pregunta en secreto. Siempre va sobre la gente de la mesa.','Uno tiene una pregunta parecida pero distinta: es el impostor.','Dejad el móvil en el centro. A la de tres, todos señaláis a la vez a quien responde a vuestra pregunta.','Se descubre la pregunta buena. Cada uno explica por qué ha señalado a quien ha señalado.','A la de tres otra vez, señaláis a quien creéis que es el impostor. Si lo pilláis, gana el grupo.'],
  hint:'Si el impostor no sabe que lo es, cualquiera puede dudar de sí mismo.'},
-{id:'impostor-lobo',name:'Impostor Lobo',icon:WOLF,tag:'El impostor de siempre, pero con los hombres lobo.',video:null,min:7,start:'Repartir cartas',
+{id:'impostor-lobo',name:'Impostor Lobo',icon:WOLF,tag:'El impostor de siempre, pero con los hombres lobo.',video:null,min:5,start:'Elegir personajes',
  lead:'Una sola noche de hombres lobo y, al amanecer, un impostor de los de siempre. Los lobos son los impostores… y saben quién es el otro.',
- rules:['Apuntad los nombres. De 7 a 12 personas. El móvil hace de narrador.','La noche: pasaos el móvil y cada uno ve su carta en secreto. Hay 2 lobos, Cupido, la vidente y campesinos.','Cupido elige a dos enamorados, la vidente mira la carta de alguien y los lobos ven quién es su compañero. Esta noche nadie muere.','Amanece: volvéis a pasar el móvil y cada uno ve su palabra. Los lobos tienen otra parecida.','Por turnos, cada uno dice una palabra relacionada con la suya. Debatid y votad a quién echáis. Los enamorados no pueden votarse entre ellos.','Si echáis a un lobo, tiene una última oportunidad: si adivina la palabra del pueblo, ganan los lobos.','El pueblo gana si echa a los dos lobos. Los lobos ganan si adivinan la palabra o si llegan a ser tantos como el resto.'],
+ rules:['Apuntad los nombres. De 5 a 12 personas. El móvil hace de narrador.','Elegid los personajes: los lobos son obligatorios y el resto (vidente, Cupido, cazador, ladrón, tonto del pueblo) los ponéis si queréis.','La noche: pasaos el móvil y cada uno ve su carta en secreto y hace lo suyo. Esta noche nadie muere.','Amanece: volvéis a pasar el móvil y cada uno ve la palabra. Los lobos, según hayáis elegido, no tienen palabra o tienen solo una pista lejana.','Por turnos, cada uno dice una palabra relacionada con la suya. Debatid y votad a quién echáis. Los enamorados no pueden votarse entre ellos.','Si echáis a un lobo, tiene una última oportunidad: si adivina la palabra del pueblo, ganan los lobos.','El pueblo gana si echa a los dos lobos. Los lobos ganan si adivinan la palabra o si llegan a ser tantos como el resto.'],
  hint:'La vidente sabe cosas, pero si se delata, los lobos irán a por ella.'}
 ];
 const G=()=>GAMES.find(g=>g.id===S.game)||GAMES[0];
-const WORDS=[["Playa","Piscina"],["Café","Té"],["Pizza","Hamburguesa"],["Perro","Gato"],["Navidad","Nochevieja"],["Fútbol","Baloncesto"],["Avión","Tren"],["Cine","Teatro"],["Boda","Comunión"],["Discoteca","Bar"],["Cerveza","Vino"],["Tortilla","Paella"],["Montaña","Campo"],["Hospital","Farmacia"],["Colegio","Universidad"],["Netflix","YouTube"],["WhatsApp","Instagram"],["Madrid","Barcelona"],["Verano","Primavera"],["Lluvia","Tormenta"],["Sol","Luna"],["Ducha","Bañera"],["Coche","Moto"],["Bicicleta","Patinete"],["Supermercado","Mercado"],["Iglesia","Catedral"],["Feria","Carnaval"],["Guitarra","Piano"],["Médico","Enfermero"],["Policía","Bombero"],["Zapatillas","Chanclas"],["Gafas de sol","Gorra"],["Helado","Granizado"],["Churros","Porras"],["Jamón","Chorizo"],["Abuela","Suegra"],["Cumpleaños","Despedida de soltero"],["Examen","Entrevista de trabajo"],["Gol","Penalti"],["Tatuaje","Piercing"]];
-const ROLE={lobo:{n:'Lobo',d:'Eres uno de los impostores.'},cupido:{n:'Cupido',d:'Esta noche eliges a dos enamorados.'},vidente:{n:'Vidente',d:'Esta noche puedes mirar la carta de alguien.'},campesino:{n:'Campesino',d:'Esta noche duermes tranquilo.'}};
+const WORDS=[["Johnny Depp","Pirata"],["Shakira","Cadera"],["Messi","Pulga"],["Harry Potter","Cicatriz"],["Titanic","Iceberg"],["Navidad","Calcetín"],["Playa","Cangrejo"],["Boda","Arroz"],["Feria","Farolillo"],["Hospital","Bata"],["Cine","Butaca"],["Pizza","Horno"],["Café","Mañana"],["Discoteca","Portero"],["Avión","Maleta"],["Gimnasio","Sudor"],["Supermercado","Carrito"],["Netflix","Sofá"],["Instagram","Filtro"],["Cumpleaños","Vela"],["Fútbol","Domingo"],["Colegio","Recreo"],["Madrid","Oso"],["Sevilla","Naranja"],["Granada","Nieve"],["Torre Eiffel","Hierro"],["Mercadona","Hacendado"],["Bob Esponja","Piña"],["Spider-Man","Telaraña"],["Rosalía","Uñas"],["Michael Jackson","Guante"],["Cristiano Ronaldo","Siuuu"],["Lotería","Calvo"],["Roscón de Reyes","Haba"],["Paella","Valencia"],["Tortilla","Cebolla"],["Selectividad","Nervios"],["Resaca","Ibuprofeno"],["Mudanza","Cajas"],["Dentista","Miedo"],["Camping","Mosquito"],["Vacaciones","Agosto"]];
+const ROLE={lobo:{n:'Lobo',d:'Eres uno de los impostores.'},cupido:{n:'Cupido',d:'Esta noche eliges a dos enamorados.'},vidente:{n:'Vidente',d:'Esta noche puedes mirar la carta de alguien.'},cazador:{n:'Cazador',d:'Si te echan, disparas y te llevas a alguien contigo.'},ladron:{n:'Ladrón',d:'Esta noche puedes cambiar tu carta por la de otro jugador.'},tonto:{n:'Tonto del pueblo',d:'Si el pueblo te vota, no te vas: solo pierdes el voto.'},campesino:{n:'Campesino',d:'Esta noche duermes tranquilo.'},robado:{n:'Campesino',d:''}};
+const OPT=[['vidente','Vidente','Mira la carta de un jugador.'],['cupido','Cupido','Enamora a dos jugadores: no pueden votarse.'],['cazador','Cazador','Si le echan, se lleva a alguien.'],['ladron','Ladrón','Puede robar la carta de otro. El robado ni se entera.'],['tonto','Tonto del pueblo','Si le votan, se queda pero sin voto.']];
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={view:'home',game:'a-la-de-tres',lb:null,players:[],avs:[],secret:true,previa:false,two:false,round:null,used:[]};
-try{const k=JSON.parse(localStorage.getItem('aladetres')||'null');if(k){S.players=k.players||[];S.avs=k.avs||[];S.secret=k.secret!==false;S.previa=!!k.previa;S.two=!!k.two}}catch(e){}
-const save=()=>{try{localStorage.setItem('aladetres',JSON.stringify({players:S.players,avs:S.avs,secret:S.secret,previa:S.previa,two:S.two}))}catch(e){}};
+let S={view:'home',game:'a-la-de-tres',lb:null,cfg:{wolves:2,vidente:true,cupido:true,cazador:false,ladron:false,tonto:false,hint:true},players:[],avs:[],secret:true,previa:false,two:false,round:null,used:[]};
+try{const k=JSON.parse(localStorage.getItem('aladetres')||'null');if(k){S.players=k.players||[];if(k.cfg)S.cfg=Object.assign(S.cfg,k.cfg);S.avs=k.avs||[];S.secret=k.secret!==false;S.previa=!!k.previa;S.two=!!k.two}}catch(e){}
+const save=()=>{try{localStorage.setItem('aladetres',JSON.stringify({cfg:S.cfg,players:S.players,avs:S.avs,secret:S.secret,previa:S.previa,two:S.two}))}catch(e){}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const freeAv=()=>{const f=AVATARS.filter(a=>!S.avs.includes(a.id));const pool=f.length?f:AVATARS;return pool[Math.random()*pool.length|0].id};
 while(S.avs.length<S.players.length)S.avs.push(freeAv());S.avs.length=S.players.length;
@@ -213,9 +214,10 @@ const confetti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 function go(v){S.view=v;clearTimeout(timer);render();window.scrollTo(0,0)}
 
 function lbStart(){S.avs=S.avs.map(x=>x||freeAv());save();
-  const n=S.players.length;const deck=['lobo','lobo','cupido','vidente'];while(deck.length<n)deck.push('campesino');
-  const roles=shuffle(deck);const wp=WORDS[Math.random()*WORDS.length|0];const fl=Math.random()<.5;
-  S.lb={roles,word:fl?wp[1]:wp[0],fake:fl?wp[0]:wp[1],order:shuffle([...Array(n).keys()]),turn:0,shown:false,pickL:[],lovers:null,seen:null,alive:Array(n).fill(true),day:1,last:null,win:null,why:''};
+  const n=S.players.length,c=S.cfg;const deck=Array(c.wolves).fill('lobo');OPT.forEach(o=>{if(c[o[0]])deck.push(o[0])});while(deck.length<n)deck.push('campesino');
+  const roles=shuffle(deck);const wp=WORDS[Math.random()*WORDS.length|0];
+  let order=shuffle([...Array(n).keys()]);const li=roles.indexOf('ladron');if(li>=0)order=order.filter(x=>x!==li).concat(li);
+  S.lb={roles,word:wp[0],fake:wp[1],hint:c.hint,order,turn:0,shown:false,pickL:[],lovers:null,seen:null,stole:null,alive:Array(n).fill(true),fool:Array(n).fill(false),day:1,last:null,shot:false,win:null,why:''};
   go('lb1')}
 function lbCheck(){const L=S.lb;const wl=L.roles.filter((r,j)=>r==='lobo'&&L.alive[j]).length;const ot=L.roles.filter((r,j)=>r!=='lobo'&&L.alive[j]).length;
   if(wl===0){L.win='pueblo';go('lbend');confetti();return}
@@ -275,15 +277,27 @@ setup(){const n=S.players.length;return `
   <form class="row" id="add"><input type="text" id="name" placeholder="Nombre" maxlength="16" autocomplete="off" aria-label="Nombre del jugador"><button class="btn" style="width:auto;min-width:96px">Añadir</button></form>
   <div class="chips">${S.players.map((p,i)=>`<span class="chip"><button class="pick" data-pick="${i}" aria-label="Cambiar el animal de ${esc(p)}">${P(i)}</button>${esc(p)}<button data-del="${i}" aria-label="Quitar ${esc(p)}">✕</button></span>`).join('')||'<span class="hint">Aún no hay nadie.</span>'}</div>
   ${S.players.length?'<p class="hint">Toca tu animal si quieres cambiarlo.</p>':''}
-  ${S.game==='impostor-lobo'?`<div class="card">
-    <label class="opt"><span>Modo previa<small>Si gana el pueblo, los lobos beben. Si ganan los lobos, reparten.</small></span><span class="sw"><input type="checkbox" id="previa" ${S.previa?'checked':''}><span></span></span></label>
-  </div>`:`<div class="card">
+  ${S.game==='impostor-lobo'?'':`<div class="card">
     <label class="opt"><span>El impostor no sabe que lo es<small>Nadie sabe si tiene la pregunta buena.</small></span><span class="sw"><input type="checkbox" id="secret" ${S.secret?'checked':''}><span></span></span></label>
     <label class="opt"><span>Modo previa<small>Si pilláis al impostor, bebe. Si se libra, reparte.</small></span><span class="sw"><input type="checkbox" id="previa" ${S.previa?'checked':''}><span></span></span></label>
     <label class="opt"><span>Dos impostores<small>Solo con 7 personas o más.</small></span><span class="sw"><input type="checkbox" id="two" ${S.two?'checked':''}><span></span></span></label>
   </div>`}
   <div class="spacer"></div>
   <button class="btn" id="start" ${n<G().min?'disabled':''}>${n<G().min?`Faltan ${G().min-n} para empezar`:G().start}</button>`},
+lbroles(){const c=S.cfg,n=S.players.length,maxW=Math.max(1,Math.floor((n-1)/2));if(c.wolves>maxW)c.wolves=maxW;
+  const sp=OPT.filter(o=>c[o[0]]).length,camp=n-c.wolves-sp;return `
+  <button class="back" data-go="setup">‹ Jugadores</button>
+  <h2>Elegid los personajes</h2>
+  <div class="card">
+    <div class="opt"><span>Lobos<small>Obligatorios. Con ${n} jugadores, máximo ${maxW}.</small></span><span class="row" style="align-items:center;gap:8px;flex:none"><button class="btn ghost" id="wm" style="width:48px;min-height:44px;padding:0" ${c.wolves<=1?'disabled':''}>−</button><b style="font-size:22px;width:20px;text-align:center">${c.wolves}</b><button class="btn ghost" id="wp" style="width:48px;min-height:44px;padding:0" ${c.wolves>=maxW?'disabled':''}>+</button></span></div>
+    ${OPT.map(o=>`<label class="opt"><span>${o[1]}<small>${o[2]}</small></span><span class="sw"><input type="checkbox" data-role="${o[0]}" ${c[o[0]]?'checked':''}><span></span></span></label>`).join('')}
+  </div>
+  <div class="card">
+    <label class="opt"><span>Los lobos tienen pista<small>${c.hint?'Reciben una pista lejana de la palabra (Johnny Depp → pirata).':'Son impostores puros: no reciben nada.'}</small></span><span class="sw"><input type="checkbox" id="hint" ${c.hint?'checked':''}><span></span></span></label>
+    <label class="opt"><span>Modo previa<small>Si gana el pueblo, los lobos beben. Si ganan los lobos, reparten.</small></span><span class="sw"><input type="checkbox" id="previa" ${S.previa?'checked':''}><span></span></span></label>
+  </div>
+  <p class="hint">${camp>=0?(camp===1?'Queda 1 campesino.':`Quedan ${camp} campesinos.`):`Hay más personajes que jugadores: quitad alguno.`}</p>
+  <button class="btn" id="lbgo" ${camp<0?'disabled':''}>Repartir cartas</button>`},
 lb1(){const L=S.lb,i=L.order[L.turn],p=S.players[i];
   if(!L.shown)return `
   <p class="hint">La noche · Carta ${L.turn+1} de ${S.players.length}</p>
@@ -292,12 +306,14 @@ lb1(){const L=S.lb,i=L.order[L.turn],p=S.players[i];
   <div class="spacer"></div>
   <button class="reveal" id="lbshow">Toca para ver tu carta<br><span style="font-size:15px;color:var(--mute);font-weight:600">Que no mire nadie más</span></button>`;
   const r=L.roles[i],R=ROLE[r];let body='';
-  if(r==='lobo'){const o=L.roles.map((x,j)=>x==='lobo'&&j!==i?j:-1).filter(j=>j>=0);body=`<p class="lead">Tu compañero lobo es</p><div class="center">${o.map(j=>AV(S.avs[j],'m')+`<b>${esc(S.players[j])}</b>`).join('')}</div><p class="hint">Mañana tendréis otra palabra que los demás. Cubríos el uno al otro.</p><button class="btn" id="lbnext">Entendido, ocultar</button>`}
+  if(r==='lobo'){const o=L.roles.map((x,j)=>x==='lobo'&&j!==i?j:-1).filter(j=>j>=0);body=L.thief===i?body:`<p class="lead">${o.length?(o.length>1?'Tus compañeros lobos son':'Tu compañero lobo es'):'Eres el único lobo.'}</p><div class="center">${o.map(j=>AV(S.avs[j],'m')+`<b>${esc(S.players[j])}</b>`).join('')}</div><p class="hint">Mañana no tendréis la palabra del pueblo. Cubríos.</p><button class="btn" id="lbnext">Entendido, ocultar</button>`}
   else if(r==='cupido'){body=`<p class="lead">Toca a dos jugadores para enamorarlos. Puedes elegirte a ti.</p><div class="list">${S.players.map((q,j)=>`<button data-love="${j}" style="${L.pickL.includes(j)?'background:var(--gold);color:#3a0b14':''}">${P(j)}<span>${esc(q)}</span></button>`).join('')}</div><button class="btn" id="lbnext" ${L.pickL.length<2?'disabled':''}>Enamorarlos y ocultar</button>`}
   else if(r==='vidente'){body=L.seen==null?`<p class="lead">Toca a un jugador para ver su carta.</p><div class="list">${S.players.map((q,j)=>j===i?'':`<button data-see="${j}">${P(j)}<span>${esc(q)}</span></button>`).join('')}</div>`:`<div class="center">${AV(S.avs[L.seen],'m')}<b>${esc(S.players[L.seen])}</b></div><div class="card q"><small>Su carta es</small>${ROLE[L.roles[L.seen]].n}</div><button class="btn" id="lbnext">Ocultar y pasar</button>`}
+  else if(r==='ladron'){body=L.stole==null?`<p class="lead">Toca a un jugador para quedarte con su carta, o no robes a nadie.</p><div class="list">${S.players.map((q,j)=>j===i?'':`<button data-steal="${j}">${P(j)}<span>${esc(q)}</span></button>`).join('')}</div><button class="btn ghost" id="nosteal">No robar (me quedo de campesino)</button>`:''}
   else body=`<p class="hint">No le cuentes a nadie tu carta.</p><button class="btn" id="lbnext">Ocultar y pasar</button>`;
+  if(L.stole!=null&&L.stole>=0&&r!=='ladron'&&L.order[L.turn]===i&&L.thief===i){const o=L.roles.map((x,j)=>x==='lobo'&&j!==i?j:-1).filter(j=>j>=0);body=`<p class="lead">Le has robado la carta a <b>${esc(S.players[L.stole])}</b>. Él no lo sabe.</p>${r==='lobo'&&o.length?`<p class="lead">Tus compañeros lobos:</p><div class="center">${o.map(j=>AV(S.avs[j],'m')+`<b>${esc(S.players[j])}</b>`).join('')}</div>`:''}<button class="btn" id="lbnext">Ocultar y pasar</button>`}
   return `<div class="center">${AV(S.avs[i],'m')}<div class="who big" style="font-size:26px">${esc(p)}</div></div>
-  <div class="card q"><small>Tu carta</small>${R.n}</div><p class="lead">${R.d}</p>${body}`},
+  <div class="card q"><small>${L.thief===i?'Tu nueva carta':'Tu carta'}</small>${R.n}</div><p class="lead">${R.d}</p>${body}`},
 lbdawn(){return `
   <div class="spacer"></div>
   <h2 style="text-align:center">Amanece en el pueblo</h2>
@@ -313,15 +329,14 @@ lb2(){const L=S.lb,i=L.order[L.turn],p=S.players[i];
   <button class="reveal" id="lbshow">Toca para ver tu palabra<br><span style="font-size:15px;color:var(--mute);font-weight:600">Que no mire nadie más</span></button>`;
   const w=L.roles[i]==='lobo';const lv=L.lovers&&L.lovers.includes(i)?L.lovers.find(j=>j!==i):null;
   return `<div class="center">${AV(S.avs[i],'m')}<div class="who big" style="font-size:26px">${esc(p)}</div></div>
-  <div class="card q"><small>${w?'Vuestra palabra de lobos':'Tu palabra'}</small>${esc(w?L.fake:L.word)}</div>
-  ${w?'<p class="hint">El pueblo tiene otra palabra parecida. Que no se note.</p>':''}
+  ${w?(L.hint?`<div class="card q"><small>Eres lobo · vuestra pista</small>${esc(L.fake)}</div><p class="hint">Es solo una pista lejana de la palabra del pueblo. Que no se note.</p>`:`<div class="card q"><small>Eres lobo</small>No tenéis palabra</div><p class="hint">Escuchad a los demás y disimulad.</p>`):`<div class="card q"><small>Tu palabra</small>${esc(L.word)}</div>`}
   ${lv!=null?`<div class="card" style="text-align:center"><p class="lead" style="margin-bottom:8px">Cupido te ha enamorado de</p><div class="center">${AV(S.avs[lv],'m')}<b>${esc(S.players[lv])}</b></div><p class="hint" style="margin-top:8px">No podéis votaros el uno al otro.</p></div>`:''}
   <div class="spacer"></div>
   <button class="btn" id="lbnext2">${L.turn+1<S.players.length?'Ocultar y pasar':'Ocultar y dejar el móvil'}</button>`},
 lbday(){const L=S.lb;return `
   <h2>Día ${L.day}</h2>
   <p class="lead" style="text-align:left">${L.day===1?'Empezando por quien queráis, cada uno dice una palabra relacionada con la suya. Luego debatid y votad a quién echáis.':'Seguid igual: otra ronda de palabras, debate y votación.'}</p>
-  <div class="list">${S.players.map((q,j)=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(42,7,13,.7);${L.alive[j]?'':'opacity:.35;text-decoration:line-through'}">${P(j)}<span>${esc(q)}</span></div>`).join('')}</div>
+  <div class="list">${S.players.map((q,j)=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(42,7,13,.7);${L.alive[j]?'':'opacity:.35;text-decoration:line-through'}">${P(j)}<span>${esc(q)}${L.fool[j]?' <small style="color:var(--gold2)">(sin voto)</small>':''}</span></div>`).join('')}</div>
   <div class="spacer"></div>
   <button class="btn" data-go="lbvote">Ya hemos votado</button>`},
 lbvote(){const L=S.lb;return `
@@ -332,18 +347,18 @@ lbvote(){const L=S.lb;return `
 lbout(){const L=S.lb,j=L.last,r=L.roles[j];return `
   <div class="spacer"></div>
   <div class="center">${AV(S.avs[j],'l')}<h1>${esc(S.players[j])}</h1></div>
-  <div class="card q"><small>Era</small>${ROLE[r].n}</div>
-  ${r==='lobo'?`<p class="lead">Última oportunidad: ${esc(S.players[j])} dice en voz alta cuál cree que es la palabra del pueblo.</p>
+  ${L.shot?'<p class="lead">El cazador se lo ha llevado por delante.</p>':''}<div class="card q"><small>Era</small>${ROLE[r].n}</div>
+  ${r==='tonto'&&L.alive[j]?`<p class="lead">Es el tonto del pueblo: no se va. Sigue jugando, pero ya no puede votar.</p><button class="btn" id="lbcont">Seguir</button>`:r==='cazador'&&!L.shot?`<p class="lead">Antes de irse, el cazador dispara. ¿A quién se lleva?</p><div class="list">${S.players.map((q,k)=>L.alive[k]?`<button data-shoot="${k}">${P(k)}<span>${esc(q)}</span></button>`:'').join('')}</div>`:r==='lobo'?`<p class="lead">Última oportunidad: ${esc(S.players[j])} dice en voz alta cuál cree que es la palabra del pueblo.</p>
   <div class="row"><button class="btn" id="lbhit">La ha acertado</button><button class="btn ghost" id="lbmiss">Ha fallado</button></div>`:`<p class="lead">Era inocente. Los lobos siguen entre vosotros.</p><button class="btn" id="lbcont">Seguir</button>`}
   <div class="spacer"></div>`},
 lbend(){const L=S.lb,pw=L.win==='pueblo';return `
   <div class="verdict">
     <p class="lead">${pw?'Los lobos han caído':L.why}</p>
     <h1>${pw?'¡Gana el pueblo!':'¡Ganan los lobos!'}</h1>
-    <div class="card"><p style="margin:0">Palabra del pueblo: <b>${esc(L.word)}</b><br>Palabra de los lobos: <b>${esc(L.fake)}</b></p></div>
+    <div class="card"><p style="margin:0">Palabra del pueblo: <b>${esc(L.word)}</b>${L.hint?`<br>Pista de los lobos: <b>${esc(L.fake)}</b>`:''}</p></div>
     ${S.previa?`<div class="drink">${pw?'Los lobos beben 3 tragos':'Cada lobo reparte 3 tragos'}</div>`:''}
   </div>
-  <div class="list">${S.players.map((q,j)=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(42,7,13,.7)">${P(j)}<span><b>${esc(q)}</b><br><small style="color:var(--gold2)">${ROLE[L.roles[j]].n}${L.lovers&&L.lovers.includes(j)?' · enamorado':''}</small></span></div>`).join('')}</div>
+  <div class="list">${S.players.map((q,j)=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(42,7,13,.7)">${P(j)}<span><b>${esc(q)}</b><br><small style="color:var(--gold2)">${ROLE[L.roles[j]].n}${L.roles[j]==='robado'?' · le robaron':''}${L.thief===j?' · robó la carta':''}${L.lovers&&L.lovers.includes(j)?' · enamorado':''}</small></span></div>`).join('')}</div>
   <div class="spacer"></div>
   <button class="btn" id="lbagain">Otra partida</button>
   <button class="btn ghost" data-go="setup">Cambiar jugadores</button>`},
@@ -422,7 +437,7 @@ function bind(){
   ['secret','previa','two'].forEach(k=>{const el=$('#'+k);if(el)el.onchange=()=>{S[k]=el.checked;save()}});
   app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.picking=+b.dataset.pick;go('pick')});
   app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{const i=S.picking;S.avs[i]=b.dataset.av;save();go('setup');setTimeout(()=>{const n=$('#name');if(n)n.focus()},50)});
-  const st=$('#start');if(st)st.onclick=()=>S.game==='impostor-lobo'?lbStart():newRound();
+  const st=$('#start');if(st)st.onclick=()=>S.game==='impostor-lobo'?go('lbroles'):newRound();
   const sh=$('#show');if(sh)sh.onclick=()=>{S.round.shown=true;render()};
   const nx=$('#next');if(nx)nx.onclick=()=>{const r=S.round;r.shown=false;r.turn++;if(r.turn>=S.players.length)go('ready');else render()};
   const c1=$('#count');if(c1)c1.onclick=()=>{S.round.stage=0;runCount(()=>go('pointed'))};
@@ -430,16 +445,22 @@ function bind(){
   const c2=$('#count2');if(c2)c2.onclick=()=>{S.round.stage=1;runCount(()=>go('pointed'))};
   app.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{S.round.voted=+b.dataset.vote;go('end');if(S.round.imps.includes(S.round.voted))confetti()});
   const L=S.lb;
+  if(S.view==='lbroles'){const c=S.cfg;const wm=$('#wm'),wpb=$('#wp');wm.onclick=()=>{c.wolves--;save();render()};wpb.onclick=()=>{c.wolves++;save();render()};
+    app.querySelectorAll('[data-role]').forEach(b=>b.onchange=()=>{c[b.dataset.role]=b.checked;save();render()});
+    $('#hint').onchange=e=>{c.hint=e.target.checked;save();render()};$('#lbgo').onclick=lbStart}
+  app.querySelectorAll('[data-steal]').forEach(b=>b.onclick=()=>{const i=L.order[L.turn],j=+b.dataset.steal;L.stole=j;L.thief=i;L.roles[i]=L.roles[j];L.roles[j]='robado';render()});
+  const ns=$('#nosteal');if(ns)ns.onclick=()=>{const i=L.order[L.turn];L.roles[i]='campesino';L.stole=-1;L.shown=false;L.turn++;if(L.turn>=S.players.length){L.turn=0;L.order=shuffle(L.order);go('lbdawn')}else render()};
+  app.querySelectorAll('[data-shoot]').forEach(b=>b.onclick=()=>{const k=+b.dataset.shoot;L.alive[k]=false;L.last=k;L.shot=true;go('lbout')});
   const ls=$('#lbshow');if(ls)ls.onclick=()=>{L.shown=true;render()};
   app.querySelectorAll('[data-love]').forEach(b=>b.onclick=()=>{const j=+b.dataset.love;const k=L.pickL.indexOf(j);if(k>=0)L.pickL.splice(k,1);else if(L.pickL.length<2)L.pickL.push(j);render()});
   app.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{L.seen=+b.dataset.see;render()});
-  const ln=$('#lbnext');if(ln)ln.onclick=()=>{const i=L.order[L.turn];if(L.roles[i]==='cupido')L.lovers=L.pickL.slice();L.shown=false;L.turn++;if(L.turn>=S.players.length){L.turn=0;L.order=shuffle(L.order);go('lbdawn')}else render()};
+  const ln=$('#lbnext');if(ln)ln.onclick=()=>{const i=L.order[L.turn];if(L.roles[i]==='cupido'&&L.pickL.length===2)L.lovers=L.pickL.slice();L.shown=false;L.turn++;if(L.turn>=S.players.length){L.turn=0;L.order=shuffle(L.order);go('lbdawn')}else render()};
   const lw=$('#lbwords');if(lw)lw.onclick=()=>{L.turn=0;L.shown=false;go('lb2')};
   const ln2=$('#lbnext2');if(ln2)ln2.onclick=()=>{L.shown=false;L.turn++;if(L.turn>=S.players.length)go('lbday');else render()};
-  app.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{const j=+b.dataset.out;L.alive[j]=false;L.last=j;go('lbout')});
+  app.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{const j=+b.dataset.out;L.last=j;L.shot=false;if(L.roles[j]==='tonto'&&!L.fool[j])L.fool[j]=true;else L.alive[j]=false;go('lbout')});
   const lh=$('#lbhit');if(lh)lh.onclick=()=>{L.win='lobos';L.why=S.players[L.last]+' ha adivinado la palabra';go('lbend')};
-  const lm=$('#lbmiss');if(lm)lm.onclick=lbCheck;
-  const lc=$('#lbcont');if(lc)lc.onclick=lbCheck;
+  const lm=$('#lbmiss');if(lm)lm.onclick=()=>{L.shot=false;lbCheck()};
+  const lc=$('#lbcont');if(lc)lc.onclick=()=>{L.shot=false;lbCheck()};
   const la=$('#lbagain');if(la)la.onclick=lbStart;
   const ag=$('#again');if(ag)ag.onclick=newRound;
 }
