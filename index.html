@@ -195,6 +195,11 @@ GAMES.push({id:'palabra-asesina',name:'Palabra Asesina',icon:'<svg viewBox="0 0 
  lead:'El juego para toda la cena: a cada uno le toca una víctima y una palabra. Consigue que la diga… sin que se dé cuenta de que vas a por ella.',
  rules:['Apuntad los nombres. De 4 a 20 personas.','Pasaos el móvil: a cada uno le toca en secreto una víctima y una palabra.','Durante la cena, consigue que tu víctima diga tu palabra. Si la dice, queda fuera y empieza otra ronda: todos los que seguís recibís víctima y palabra nuevas.','Disimula: si tu víctima se da cuenta de que vas a por ella, te dice «palabra asesina» y el eliminado eres tú. Si acusa a quien no es, la eliminada es ella.','Vale si tu víctima la dice en plural o en diminutivo (croquetas, croquetita), pero no palabras derivadas (croquetero).','Cuando quedéis 3, ya no se puede decir «palabra asesina».','Gana el último que quede vivo. Dejad el móvil en la mesa: sirve para apuntar las bajas y para volver a mirar tu misión.','Modo chupito: nadie queda fuera. Quien dice la palabra bebe, quien se la hizo decir suma un punto y recibe misión nueva. Gana quien más puntos tenga al terminar.'],
  hint:'Las palabras ya las pone la app: animales, películas, ciudades, objetos, comida, famosos… Si no te gusta la tuya, puedes cambiarla 3 veces en toda la partida.'});
+GAMES.push({id:'escrutinio',name:'El Escrutinio',icon:'<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><path d="M20 6h24v22H20z" fill="#fff4d6"/><path d="M25 14l5 5 9-10" stroke="#6d1a2a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 28h52v30H6z" fill="currentColor"/><path d="M16 34h32v4H16z" fill="#6d1a2a"/></svg>',tag:'¿Quién es más probable que…? Con voto secreto y predicción.',video:null,min:3,start:'Empezar votación',
+ lead:'El «¿quién es más probable que…?» de toda la vida, pero con voto secreto. Antes de votar, cada uno predice cuántos votos va a sacar. Y aquí se cuenta todo.',
+ rules:['Apuntad los nombres. De 3 a 12 personas.','Sale una pregunta: «¿Quién es más probable que…?».','Pasaos el móvil: cada uno, en secreto, dice cuántos votos cree que va a sacar y vota a alguien. A ti mismo no te puedes votar.','Cuando hayáis votado todos, empieza el escrutinio: la app cuenta los votos uno a uno.','Cada uno bebe un trago por cada voto de diferencia entre lo que predijo y lo que ha sacado.','El más votado bebe uno más. Si alguien clava su predicción, no bebe.'],
+ hint:'Nadie sabe quién ha votado a quién. Lo que pase después, ya es cosa vuestra.'});
+const ESQ=["acabe esta noche contando un secreto que no era suyo","haya stalkeado a alguien de esta mesa hasta fotos de 2015","escriba a su ex antes de que acabe la noche","tenga una carpeta oculta en el móvil","ligue con quien le sirve la comida antes del postre","se líe algún día con alguien de este grupo","se invente una excusa para irse… y le salga mal","tenga capturas de este grupo guardadas por si acaso","haya leído los mensajes de otro en un descuido","mienta en su edad en una app de ligar","sea a quien llamáis a las cuatro de la mañana si hay un problema","acabe la noche bailando encima de algo","se haya hecho pasar por otra persona por teléfono","tenga un mote en el trabajo que no conoce","haya criticado a alguien de esta mesa hoy mismo","tenga un plan B por si su relación falla","mande un audio de cuatro minutos para decir que llega tarde","sobreviva a un apocalipsis zombi traicionando a todos","venda a su familia por un jamón de bellota","se haya colado en una boda a la que no estaba invitado","haya besado a alguien solo para dar celos","no se acuerde mañana de cómo volvió a casa","tenga una cuenta secundaria solo para cotillear","se ofrezca a pagar sabiendo que alguien le va a parar","acabe durmiendo en el sofá de otro","ponga una reseña de una estrella por despecho","se quede un táper ajeno y no lo devuelva jamás","se presente a un reality… y lo gane","se líe con el amigo de su ex","haya dicho «te quiero» solo para acabar una discusión","sea quien más secretos guarda de este grupo","tenga prohibida la entrada en algún bar de su pueblo","se emborrache antes de que lleguen los entrantes","finja que no le ha llegado un mensaje de alguien de esta mesa","haya llorado en una boda sin conocer a los novios","tenga más chats abiertos ligando que amigos en esta mesa","salga en las noticias de su pueblo por algo vergonzoso","se enamore de alguien por cómo escribe en WhatsApp","acabe con el número de alguien que ha conocido hoy","se ría en un momento serio de un funeral","haya mentido en esta cena… y nadie se haya dado cuenta","pida perdón por un audio que no debía haber mandado","se case en Las Vegas sin avisar a nadie","se coma lo último de la bandeja sin preguntar","tenga un crush que nadie en esta mesa se imagina","se quede dormido en la mesa antes de las uvas","sea pillado mintiendo antes de que acabe la noche","acabe siendo influencer de algo absurdo"];
 const PWORDS=["jirafa", "pingüino", "canguro", "tiburón", "cocodrilo", "murciélago", "pulpo", "camello", "hipopótamo", "mapache", "flamenco", "tortuga", "Titanic", "Shrek", "Frozen", "Torrente", "Gladiator", "Avatar", "Matrix", "Jumanji", "Grease", "Rocky", "Tiburón", "Mamma Mia", "Toy Story", "El Rey León", "Harry Potter", "Star Wars", "París", "Londres", "Nueva York", "Tokio", "Roma", "Cádiz", "Benidorm", "Marbella", "Ibiza", "Las Vegas", "Venecia", "Lisboa", "Salamanca", "Tenerife", "Berlín", "Cancún", "paraguas", "linterna", "chancla", "tijeras", "sacacorchos", "microondas", "calcetín", "mando a distancia", "cepillo de dientes", "mochila", "cargador", "almohada", "bufanda", "táper", "espejo", "maleta", "brújula", "telescopio", "trampolín", "peluca", "sombrero", "hamaca", "escoba", "globo", "termómetro", "acordeón", "croqueta", "gazpacho", "aguacate", "sushi", "churros", "kétchup", "mayonesa", "pistacho", "sandía", "aceituna", "polvorón", "turrón", "macarrones", "salmorejo", "piña", "fabada", "Shakira", "Bisbal", "Nadal", "Superman", "Papá Noel", "Batman", "Mario Bros", "Bob Esponja", "Pocahontas", "Spider-Man", "Rosalía", "Messi", "astronauta", "fontanero", "bombero", "pirata", "vampiro", "sirena", "fantasma", "dinosaurio", "volcán", "pirámide", "castillo", "faro", "cohete", "submarino", "helicóptero", "tractor", "iglú", "laberinto", "unicornio", "cactus", "palmera", "arcoíris"];
 const track=(id,name)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'partida-'+id,title:'Partida: '+name,event:true})}catch(e){}};
 const G=()=>GAMES.find(g=>g.id===S.game)||GAMES[0];
@@ -235,6 +240,10 @@ function paDeal(){const A=S.pa;const al=A.alive.map((v,j)=>v?j:-1).filter(j=>j>=
   A.order=shuffle(al);A.turn=0;A.shown=false}
 function paNewMission(h){const A=S.pa;const others=A.alive.map((v,j)=>v&&j!==h?j:-1).filter(j=>j>=0);A.tgt[h]=others[Math.random()*others.length|0];
   let pool=PWORDS.filter(w=>!A.used.includes(w));if(!pool.length)pool=PWORDS;const w=pool[Math.random()*pool.length|0];A.word[h]=w;A.used.push(w)}
+function esStart(){track('escrutinio','El Escrutinio');S.avs=S.avs.map(x=>x||freeAv());save();S.es={used:[],round:0};esRound()}
+function esRound(){const E=S.es,n=S.players.length;let pool=ESQ.map((_,i)=>i).filter(i=>!E.used.includes(i));if(!pool.length){E.used=[];pool=ESQ.map((_,i)=>i)}
+  const q=pool[Math.random()*pool.length|0];E.used.push(q);Object.assign(E,{q,order:shuffle([...Array(n).keys()]),turn:0,shown:false,pred:Array(n).fill(null),vote:Array(n).fill(null),sel:null,selv:null,k:0,ballots:null,round:E.round+1});go('es1')}
+function esTally(){const E=S.es,n=S.players.length,c=Array(n).fill(0);E.ballots.slice(0,E.k).forEach(v=>c[v]++);return c}
 function paStart(){S.saved=null;track('palabra-asesina','Palabra Asesina');S.avs=S.avs.map(x=>x||freeAv());save();const n=S.players.length;
   S.pa={shot:!!S.pashot,tgt:Array(n),word:Array(n),used:[],chg:Array(n).fill(3),alive:Array(n).fill(true),score:Array(n).fill(0),order:[],turn:0,shown:false,log:[],me:null,acc:null,round:1};
   paDeal();go('pa1')}
@@ -325,6 +334,42 @@ setup(){const n=S.players.length;return `
   </div>`}
   <div class="spacer"></div>
   <button class="btn" id="start" ${n<G().min?'disabled':''}>${n<G().min?`Faltan ${G().min-n} para empezar`:G().start}</button>`},
+es1(){const E=S.es,i=E.order[E.turn],n=S.players.length;
+  if(!E.shown)return `
+  <p class="hint">Pregunta ${E.round} · Voto ${E.turn+1} de ${n}</p>
+  <p class="lead">Pásale el móvil a</p>
+  <div class="center">${AV(S.avs[i],'l')}<div class="who big">${esc(S.players[i])}</div></div>
+  <div class="spacer"></div>
+  <button class="reveal" id="esshow">Toca para votar<br><span style="font-size:15px;color:var(--mute);font-weight:600">Que no mire nadie más</span></button>`;
+  return `
+  <div class="card q"><small>¿Quién es más probable que…</small>${esc(ESQ[E.q])}?</div>
+  <p class="lead" style="margin-bottom:8px">${esc(S.players[i])}, ¿cuántos votos vas a sacar?</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${[...Array(n).keys()].slice(0,n).filter(v=>v<=n-1).map(v=>`<button class="btn ${E.sel===v?'':'ghost'}" data-espred="${v}" style="width:56px;min-height:52px;padding:0;font-size:20px">${v}</button>`).join('')}</div>
+  <p class="lead" style="margin:18px 0 8px">¿A quién votas?</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${S.players.map((p,j)=>j===i?'':`<button class="btn ${E.selv===j?'':'ghost'}" data-esvote="${j}" style="display:flex;flex-direction:column;align-items:center;gap:4px;min-height:92px;padding:8px 4px;font-size:15px">${P(j)}<span style="overflow:hidden;text-overflow:ellipsis;max-width:100%">${esc(p)}</span></button>`).join('')}</div>
+  <div class="spacer"></div>
+  <button class="btn" id="esnext" ${E.sel==null||E.selv==null?'disabled':''}>${E.turn+1<n?'Votar y pasar':'Votar y cerrar la urna'}</button>`},
+esready(){return `
+  <div class="card q"><small>¿Quién es más probable que…</small>${esc(ESQ[S.es.q])}?</div>
+  <div class="verdict"><p class="lead">La urna está cerrada</p><h1>Han votado todos</h1></div>
+  <p class="lead">Dejad el móvil en el centro de la mesa.</p>
+  <div class="spacer"></div>
+  <button class="btn" id="escount">Empezar el escrutinio</button>`},
+escount(){const E=S.es,c=esTally(),tot=E.ballots.length,last=E.k>0?E.ballots[E.k-1]:null;return `
+  <div class="card q"><small>¿Quién es más probable que…</small>${esc(ESQ[E.q])}?</div>
+  <p class="hint">Voto ${E.k} de ${tot}</p>
+  <div class="center" style="min-height:120px">${last!=null?`<div style="animation:pop .35s">${AV(S.avs[last],'l')}</div><b style="font-size:22px">${esc(S.players[last])}</b>`:'<b style="font-size:22px">Abriendo la urna…</b>'}</div>
+  <div class="list">${S.players.map((p,j)=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(42,7,13,.7)">${P(j)}<span style="flex:1">${esc(p)}</span><span style="display:flex;gap:3px">${'<i style="width:12px;height:22px;border-radius:3px;background:var(--gold);display:inline-block"></i>'.repeat(c[j])}</span><b style="min-width:22px;text-align:right">${c[j]}</b></div>`).join('')}</div>
+  <div class="spacer"></div>
+  ${E.k<tot?'<button class="btn ghost" id="esskip">Contar todos de golpe</button>':'<button class="btn" data-go="esres">Ver resultados</button>'}`},
+esres(){const E=S.es,c=esTally(),mx=Math.max(...c),top=c.map((v,j)=>v===mx?j:-1).filter(j=>j>=0);
+  const rows=S.players.map((p,j)=>{const d=Math.abs(c[j]-E.pred[j]),t=d+(top.includes(j)?1:0);return {p,j,d,t}}).sort((a,b)=>b.t-a.t);return `
+  <div class="card q"><small>¿Quién es más probable que…</small>${esc(ESQ[E.q])}?</div>
+  <div class="verdict"><p class="lead">${top.length>1?'Empate en lo más alto':'El más votado'} (${mx} ${mx===1?'voto':'votos'})</p><div class="center" style="display:flex;justify-content:center;gap:10px">${top.map(j=>AV(S.avs[j],'l')).join('')}</div><h1>${top.map(j=>esc(S.players[j])).join(' y ')}</h1></div>
+  <div class="list" style="grid-template-columns:1fr">${rows.map(o=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(42,7,13,.7)">${P(o.j)}<span style="flex:1">${esc(o.p)}<br><small style="color:var(--mute)">Dijo ${E.pred[o.j]} · sacó ${c[o.j]}${top.includes(o.j)?' · más votado':''}</small></span><b style="color:${o.t?'var(--gold2)':'var(--mute)'}">${o.t?`${o.t} ${o.t===1?'trago':'tragos'}`:'¡Clavado!'}</b></div>`).join('')}</div>
+  <div class="spacer"></div>
+  <button class="btn" id="esagain">Siguiente pregunta</button>
+  <button class="btn ghost" data-go="setup">Cambiar jugadores</button>`},
 pa1(){const A=S.pa,i=A.order[A.turn],p=S.players[i];
   if(!A.shown)return `
   <p class="hint">${A.round>1?`Ronda ${A.round} · `:''}Misión ${A.turn+1} de ${A.order.length}</p>
@@ -543,7 +588,7 @@ function bind(){
   ['secret','previa','two','pashot'].forEach(k=>{const el=$('#'+k);if(el)el.onchange=()=>{S[k]=el.checked;save()}});
   app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.picking=+b.dataset.pick;go('pick')});
   app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{const i=S.picking;S.avs[i]=b.dataset.av;save();go('setup');setTimeout(()=>{const n=$('#name');if(n)n.focus()},50)});
-  const st=$('#start');if(st)st.onclick=()=>S.game==='impostor-lobo'?go('lbroles'):S.game==='palabra-asesina'?paStart():newRound();
+  const st=$('#start');if(st)st.onclick=()=>S.game==='impostor-lobo'?go('lbroles'):S.game==='palabra-asesina'?paStart():S.game==='escrutinio'?esStart():newRound();
   const sh=$('#show');if(sh)sh.onclick=()=>{S.round.shown=true;render()};
   const nx=$('#next');if(nx)nx.onclick=()=>{const r=S.round;r.shown=false;r.turn++;if(r.turn>=S.players.length)go('ready');else render()};
   const c1=$('#count');if(c1)c1.onclick=()=>{S.round.stage=0;runCount(()=>go('pointed'))};
@@ -585,6 +630,15 @@ function bind(){
   app.querySelectorAll('[data-accd]').forEach(b=>b.onclick=()=>{A.conf={k:'acc',a:A.acc,y:+b.dataset.accd};A.acc=null;go('paconf')});
   const pc=$('#pachg');if(pc)pc.onclick=()=>{const i=+pc.dataset.who;if(A.chg[i]<=0)return;let pool=PWORDS.filter(w=>!A.used.includes(w));if(!pool.length)pool=PWORDS.filter(w=>w!==A.word[i]);const w=pool[Math.random()*pool.length|0];A.used.push(w);A.word[i]=w;A.chg[i]--;render()};
   const hs=$('#heirshow');if(hs)hs.onclick=()=>{A.shown=true;render()};
+  const ess=$('#esshow');if(ess)ess.onclick=()=>{S.es.shown=true;S.es.sel=null;S.es.selv=null;render()};
+  app.querySelectorAll('[data-espred]').forEach(b=>b.onclick=()=>{S.es.sel=+b.dataset.espred;render()});
+  app.querySelectorAll('[data-esvote]').forEach(b=>b.onclick=()=>{S.es.selv=+b.dataset.esvote;render()});
+  const esn=$('#esnext');if(esn)esn.onclick=()=>{const E=S.es,i=E.order[E.turn];E.pred[i]=E.sel;E.vote[i]=E.selv;E.sel=E.selv=null;E.shown=false;buzz(30);
+    if(E.turn+1<E.order.length){E.turn++;render();window.scrollTo(0,0)}else go('esready')};
+  const esc2=$('#escount');if(esc2)esc2.onclick=()=>{const E=S.es;E.ballots=shuffle(E.vote.slice());E.k=0;go('escount')};
+  if(S.view==='escount'&&S.es.k<S.es.ballots.length){clearTimeout(timer);timer=setTimeout(()=>{S.es.k++;buzz(20);render();if(S.es.k===S.es.ballots.length)setTimeout(confetti,150)},S.es.k?1100:900)}
+  const esk=$('#esskip');if(esk)esk.onclick=()=>{clearTimeout(timer);S.es.k=S.es.ballots.length;render()};
+  const esa=$('#esagain');if(esa)esa.onclick=esRound;
   const pg=$('#paagain');if(pg)pg.onclick=paStart;
   const ls=$('#lbshow');if(ls)ls.onclick=()=>{L.shown=true;render()};
   app.querySelectorAll('[data-love]').forEach(b=>b.onclick=()=>{const j=+b.dataset.love;const k=L.pickL.indexOf(j);if(k>=0)L.pickL.splice(k,1);else if(L.pickL.length<2)L.pickL.push(j);render()});
