@@ -41,6 +41,14 @@ p{margin:0}
 input[type=text]{flex:1;min-height:52px;border-radius:14px;border:2px solid rgba(246,214,138,.35);background:#3a0b14;color:var(--ink);padding:0 14px;font-size:17px}
 textarea{font:inherit;display:block;width:100%;min-height:150px;resize:vertical;border-radius:14px;border:2px solid rgba(246,214,138,.35);background:#3a0b14;color:var(--ink);padding:12px 14px;font-size:17px}
 textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.game .nota{display:block;margin-top:4px;color:#7a4a00;font-weight:800;font-size:15px}
+h2+.nota{display:block;color:var(--gold2);font-weight:800;margin-top:-10px}
+#ratemore[hidden]{display:none!important}
+.rate{display:grid;gap:12px;text-align:center}
+.stars{display:flex;justify-content:center;gap:2px}
+.stars button{border:0;background:none;width:52px;height:52px;padding:0;font-size:40px;line-height:1;color:rgba(246,214,138,.28);cursor:pointer}
+.stars button.on{color:var(--gold2)}
+.stars button:focus-visible{outline:3px solid var(--gold2);border-radius:12px}
 .fld{display:grid;gap:6px;font-weight:700;color:var(--gold2)}
 .fld small{font-weight:500;color:var(--mute);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -206,6 +214,25 @@ GAMES.push({id:'escrutinio',name:'El Escrutinio',icon:'<svg viewBox="0 0 64 64" 
 const ESQ=["acabe esta noche contando un secreto que no era suyo","haya stalkeado a alguien de esta mesa hasta fotos de 2015","escriba a su ex antes de que acabe la noche","tenga una carpeta oculta en el móvil","ligue con quien le sirve la comida antes del postre","se líe algún día con alguien de este grupo","se invente una excusa para irse… y le salga mal","tenga capturas de este grupo guardadas por si acaso","haya leído los mensajes de otro en un descuido","mienta en su edad en una app de ligar","sea a quien llamáis a las cuatro de la mañana si hay un problema","acabe la noche bailando encima de algo","se haya hecho pasar por otra persona por teléfono","tenga un mote en el trabajo que no conoce","haya criticado a alguien de esta mesa hoy mismo","tenga un plan B por si su relación falla","mande un audio de cuatro minutos para decir que llega tarde","sobreviva a un apocalipsis zombi traicionando a todos","venda a su familia por un jamón de bellota","se haya colado en una boda a la que no estaba invitado","haya besado a alguien solo para dar celos","no se acuerde mañana de cómo volvió a casa","tenga una cuenta secundaria solo para cotillear","se ofrezca a pagar sabiendo que alguien le va a parar","acabe durmiendo en el sofá de otro","ponga una reseña de una estrella por despecho","se quede un táper ajeno y no lo devuelva jamás","se presente a un reality… y lo gane","se líe con el amigo de su ex","haya dicho «te quiero» solo para acabar una discusión","sea quien más secretos guarda de este grupo","tenga prohibida la entrada en algún bar de su pueblo","se emborrache antes de que lleguen los entrantes","finja que no le ha llegado un mensaje de alguien de esta mesa","haya llorado en una boda sin conocer a los novios","tenga más chats abiertos ligando que amigos en esta mesa","salga en las noticias de su pueblo por algo vergonzoso","se enamore de alguien por cómo escribe en WhatsApp","acabe con el número de alguien que ha conocido hoy","se ría en un momento serio de un funeral","haya mentido en esta cena… y nadie se haya dado cuenta","pida perdón por un audio que no debía haber mandado","se case en Las Vegas sin avisar a nadie","se coma lo último de la bandeja sin preguntar","tenga un crush que nadie en esta mesa se imagina","se quede dormido en la mesa antes de las uvas","sea pillado mintiendo antes de que acabe la noche","acabe siendo influencer de algo absurdo"];
 const PWORDS=["jirafa", "pingüino", "canguro", "tiburón", "cocodrilo", "murciélago", "pulpo", "camello", "hipopótamo", "mapache", "flamenco", "tortuga", "Titanic", "Shrek", "Frozen", "Torrente", "Gladiator", "Avatar", "Matrix", "Jumanji", "Grease", "Rocky", "Tiburón", "Mamma Mia", "Toy Story", "El Rey León", "Harry Potter", "Star Wars", "París", "Londres", "Nueva York", "Tokio", "Roma", "Cádiz", "Benidorm", "Marbella", "Ibiza", "Las Vegas", "Venecia", "Lisboa", "Salamanca", "Tenerife", "Berlín", "Cancún", "paraguas", "linterna", "chancla", "tijeras", "sacacorchos", "microondas", "calcetín", "mando a distancia", "cepillo de dientes", "mochila", "cargador", "almohada", "bufanda", "táper", "espejo", "maleta", "brújula", "telescopio", "trampolín", "peluca", "sombrero", "hamaca", "escoba", "globo", "termómetro", "acordeón", "croqueta", "gazpacho", "aguacate", "sushi", "churros", "kétchup", "mayonesa", "pistacho", "sandía", "aceituna", "polvorón", "turrón", "macarrones", "salmorejo", "piña", "fabada", "Shakira", "Bisbal", "Nadal", "Superman", "Papá Noel", "Batman", "Mario Bros", "Bob Esponja", "Pocahontas", "Spider-Man", "Rosalía", "Messi", "astronauta", "fontanero", "bombero", "pirata", "vampiro", "sirena", "fantasma", "dinosaurio", "volcán", "pirámide", "castillo", "faro", "cohete", "submarino", "helicóptero", "tractor", "iglú", "laberinto", "unicornio", "cactus", "palmera", "arcoíris"];
 const track=(id,name)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'partida-'+id,title:'Partida: '+name,event:true})}catch(e){}};
+const VOTE='https://docs.google.com/forms/d/e/1FAIpQLSc3mQluz3lM2QS24jYabxMnHpq8tz6SnP4Cw4QI96YSamGL9Q/formResponse';
+const MEDIAS='https://docs.google.com/spreadsheets/d/e/2PACX-1vS_lw_Je4LMkq8tB5HITsgvwTX3nu_QidndV4vrEx8xhTZ123fBkSy4Qxe_YTQmC5WoPZuUSnDNVjr8/pub?gid=829245952&single=true&output=csv';
+const MINV=5,NOTAS={};
+const nota=g=>{const x=NOTAS[g.name];return x&&x.n>=MINV?`★ ${x.m.toFixed(1).replace('.',',')} (${x.n} votos)`:'★ Nuevo'};
+const votes=()=>{try{return JSON.parse(localStorage.getItem('sdm_votos')||'{}')||{}}catch(e){return {}}};
+const loadNotas=()=>fetch(MEDIAS).then(r=>r.ok?r.text():'').then(t=>{t.split(/\r?\n/).slice(1).forEach(l=>{const c=(l.match(/"(?:[^"]|"")*"|[^,]+/g)||[]).map(x=>x.replace(/^"|"$/g,''));const m=parseFloat((c[1]||'').replace(',','.')),n=parseInt(c[2]);if(c.length===3&&m>=1&&m<=5&&n>0)NOTAS[c[0]]={m,n}});
+  document.querySelectorAll('[data-nota]').forEach(e=>{const g=GAMES.find(g=>g.id===e.dataset.nota);if(g)e.textContent=nota(g)})}).catch(()=>{});
+function rateBox(info){const g=G(),v=votes()[g.id];if(v)return info?`<p class="hint">Tu valoración: <span style="color:var(--gold2)">${'★'.repeat(v)}</span></p>`:'';return `
+  <form class="card rate" id="rate"><b>${info?'¿Ya lo habéis jugado? Ponle nota':'¿Qué os ha parecido '+g.name+'?'}</b>
+    <div class="stars">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" aria-label="${n} ${n===1?'estrella':'estrellas'}" aria-pressed="false">★</button>`).join('')}</div>
+    <div id="ratemore" style="display:grid;gap:12px;text-align:left" hidden><label class="fld"><span>Comentario <small>(opcional, solo lo leemos nosotros)</small></span><textarea id="ratemsg" maxlength="1000" style="min-height:90px"></textarea></label>
+    <p class="hint" id="rateerr" role="alert" style="color:var(--bad)" hidden></p><button class="btn" id="ratesend">Enviar valoración</button></div></form>`}
+function bindRate(){const f=$('#rate');if(!f)return;const g=G();let k=0;const bs=f.querySelectorAll('[data-star]');
+  bs.forEach(b=>b.onclick=()=>{k=+b.dataset.star;bs.forEach(x=>{x.classList.toggle('on',+x.dataset.star<=k);x.setAttribute('aria-pressed',+x.dataset.star===k)});$('#ratemore').hidden=false});
+  f.onsubmit=async e=>{e.preventDefault();if(!k)return;const b=$('#ratesend'),er=$('#rateerr');er.hidden=true;b.disabled=true;b.textContent='Enviando…';
+    try{await fetch(VOTE,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.203914216':g.name,'entry.111007894':k,'entry.289791569':$('#ratemsg')?$('#ratemsg').value.trim():''})});
+      try{localStorage.setItem('sdm_votos',JSON.stringify({...votes(),[g.id]:k}))}catch(x){}
+      f.innerHTML='<b>¡Gracias por tu valoración!</b>'}
+    catch(x){er.textContent='No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo.';er.hidden=false;b.disabled=false;b.textContent='Enviar valoración'}}}
 const G=()=>GAMES.find(g=>g.id===S.game)||GAMES[0];
 const WORDS=[["Johnny Depp","Pirata"],["Shakira","Cadera"],["Messi","Pulga"],["Harry Potter","Cicatriz"],["Titanic","Iceberg"],["Navidad","Calcetín"],["Playa","Cangrejo"],["Boda","Arroz"],["Feria","Farolillo"],["Hospital","Bata"],["Cine","Butaca"],["Pizza","Horno"],["Café","Mañana"],["Discoteca","Portero"],["Avión","Maleta"],["Gimnasio","Sudor"],["Supermercado","Carrito"],["Netflix","Sofá"],["Instagram","Filtro"],["Cumpleaños","Vela"],["Fútbol","Domingo"],["Colegio","Recreo"],["Madrid","Oso"],["Sevilla","Naranja"],["Granada","Nieve"],["Torre Eiffel","Hierro"],["Mercadona","Hacendado"],["Bob Esponja","Piña"],["Spider-Man","Telaraña"],["Rosalía","Uñas"],["Michael Jackson","Guante"],["Cristiano Ronaldo","Siuuu"],["Lotería","Calvo"],["Roscón de Reyes","Haba"],["Paella","Valencia"],["Tortilla","Cebolla"],["Selectividad","Nervios"],["Resaca","Ibuprofeno"],["Mudanza","Cajas"],["Dentista","Miedo"],["Camping","Mosquito"],["Vacaciones","Agosto"]];
 const ROLE={lobo:{n:'Lobo',d:'Eres uno de los impostores.'},cupido:{n:'Cupido',d:'Esta noche eliges a dos enamorados.'},vidente:{n:'Vidente',d:'Esta noche puedes mirar la carta de alguien.'},cazador:{n:'Cazador',d:'Si te echan, disparas y te llevas a alguien contigo.'},ladron:{n:'Ladrón',d:'Esta noche puedes cambiar tu carta por la de otro jugador.'},tonto:{n:'Tonto del pueblo',d:'Si el pueblo te vota, no te vas: solo pierdes el voto.'},campesino:{n:'Campesino',d:'Esta noche duermes tranquilo.'},robado:{n:'Campesino',d:''}};
@@ -318,13 +345,14 @@ privacy(){return `
     <p><b>Los nombres y los animales</b> que elegís para jugar se guardan solo en vuestro móvil, para que no tengáis que escribirlos otra vez. No nos llegan a nosotros.</p>
     <p><b>Contamos las visitas de forma anónima</b> con GoatCounter: cuántas personas entran, desde qué tipo de dispositivo y a qué juegos se juega. No sabemos quién sois ni guardamos nada que os identifique.</p>
     <p><b>Si nos propones un juego</b>, nos llega lo que escribas (el mensaje y, si quieres, tu nombre o tu Instagram). Se guarda en un formulario de Google y solo lo usamos para leer tu idea y contestarte. Si quieres que lo borremos, dínoslo.</p>
+    <p><b>Si valoras un juego</b>, nos llegan las estrellas y el comentario. En la web solo se ve la nota media; los comentarios los leemos solo nosotros. También van a un formulario de Google.</p>
     <p>Si tienes cualquier duda, escríbenos por Instagram a @sotanodemaria.</p>
   </div>`},
 hub(){return `
   <button class="back" data-go="home">‹ Inicio</button>
   <h2>Elige juego</h2>
   <div class="games">
-    ${GAMES.filter(g=>!g.hidden).map((g,i)=>`<div class="peek ${i%2?'l':'r'}">${AV(['mono','rana','perro'][i%3])}<button class="game" data-game="${g.id}"><div class="ic">${g.icon}</div><div><b>${g.name}</b><span>${g.tag}</span></div></button></div>`).join('')}
+    ${GAMES.filter(g=>!g.hidden).map((g,i)=>`<div class="peek ${i%2?'l':'r'}">${AV(['mono','rana','perro'][i%3])}<button class="game" data-game="${g.id}"><div class="ic">${g.icon}</div><div><b>${g.name}</b><span>${g.tag}</span><span class="nota" data-nota="${g.id}">${nota(g)}</span></div></button></div>`).join('')}
     <div class="peek l">${AV('pinguino')}<div class="game soon"><div class="ic">+</div><div><b>Muy pronto</b><span>Más juegos en camino.</span></div></div></div>
   </div>`},
 follow(){return `
@@ -339,11 +367,13 @@ follow(){return `
 info(){const g=G();return `
   <button class="back" data-go="hub">‹ Todos los juegos</button>
   <h2>${g.name}</h2>
+  <span class="nota" data-nota="${g.id}">${nota(g)}</span>
   ${g.video?`<video class="vid" src="${g.video}" controls playsinline preload="metadata"></video>`:''}
   <p class="lead" style="text-align:left">${g.lead}</p>
   <div class="card"><ol style="margin:0;padding-left:20px;display:grid;gap:10px">${g.rules.map(r=>`<li>${r}</li>`).join('')}</ol></div>
   <p class="hint">${g.hint}</p>
-  <button class="btn" data-go="setup">Jugar</button>`},
+  <button class="btn" data-go="setup">Jugar</button>
+  ${rateBox(true)}`},
 setup(){const n=S.players.length;return `
   <button class="back" data-go="info">‹ Cómo se juega</button>
   <h2>¿Quién juega?</h2>
@@ -393,7 +423,8 @@ esres(){const E=S.es,c=esTally(),mx=Math.max(...c),top=c.map((v,j)=>v===mx?j:-1)
   <div class="list" style="grid-template-columns:1fr">${rows.map(o=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(42,7,13,.7)">${P(o.j)}<span style="flex:1">${esc(o.p)}<br><small style="color:var(--mute)">Dijo ${E.pred[o.j]} · sacó ${c[o.j]}${top.includes(o.j)?' · más votado':''}</small></span><b style="color:${o.t?'var(--gold2)':'var(--mute)'}">${o.t?`${o.t} ${o.t===1?'trago':'tragos'}`:'¡Clavado!'}</b></div>`).join('')}</div>
   <div class="spacer"></div>
   <button class="btn" id="esagain">Siguiente pregunta</button>
-  <button class="btn ghost" data-go="setup">Cambiar jugadores</button>`},
+  <button class="btn ghost" data-go="setup">Cambiar jugadores</button>
+  ${rateBox()}`},
 pa1(){const A=S.pa,i=A.order[A.turn],p=S.players[i];
   if(!A.shown)return `
   <p class="hint">${A.round>1?`Ronda ${A.round} · `:''}Misión ${A.turn+1} de ${A.order.length}</p>
@@ -458,7 +489,8 @@ paend(){const A=S.pa;let head;
   <div class="card"><b>${A.shot?'Lo que ha pasado':'Las bajas'}</b><ol style="margin:8px 0 0;padding-left:20px;display:grid;gap:6px">${A.log.map(l=>`<li>${l}</li>`).join('')||'<li>Nada todavía</li>'}</ol></div>
   <div class="spacer"></div>
   <button class="btn" id="paagain">Otra partida</button>
-  <button class="btn ghost" data-go="setup">Cambiar jugadores</button>`},
+  <button class="btn ghost" data-go="setup">Cambiar jugadores</button>
+  ${rateBox()}`},
 lbroles(){const c=S.cfg,n=S.players.length,maxW=Math.max(1,Math.floor((n-1)/2));if(c.wolves>maxW)c.wolves=maxW;
   const sp=OPT.filter(o=>c[o[0]]).length,camp=n-c.wolves-sp;return `
   <button class="back" data-go="setup">‹ Jugadores</button>
@@ -536,7 +568,8 @@ lbend(){const L=S.lb,pw=L.win==='pueblo';return `
   <div class="list">${S.players.map((q,j)=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(42,7,13,.7)">${P(j)}<span><b>${esc(q)}</b><br><small style="color:var(--gold2)">${ROLE[L.roles[j]].n}${L.roles[j]==='robado'?' · le robaron':''}${L.thief===j?' · robó la carta':''}${L.lovers&&L.lovers.includes(j)?' · enamorado':''}</small></span></div>`).join('')}</div>
   <div class="spacer"></div>
   <button class="btn" id="lbagain">Otra partida</button>
-  <button class="btn ghost" data-go="setup">Cambiar jugadores</button>`},
+  <button class="btn ghost" data-go="setup">Cambiar jugadores</button>
+  ${rateBox()}`},
 pick(){const i=S.picking;return `
   <h2>${esc(S.players[i]||'')}, elige tu animal</h2>
   <div class="grid">${AVATARS.map(a=>{const o=S.avs.indexOf(a.id);const fr=AVATARS.some(b=>!S.avs.includes(b.id));const t=fr&&o>=0&&o!==i;return `<button data-av="${a.id}" class="${S.avs[i]===a.id?'on':t?'taken':''}" ${t?'disabled':''}>${AV(a.id,'m')}${a.n}</button>`}).join('')}</div>
@@ -606,6 +639,7 @@ function runCount(after){
 }
 const PROP='https://docs.google.com/forms/d/e/1FAIpQLSepFxM7jbZpaYnHWh6K7mK7fw0PiP8C1eQvqc8t_NHlloBh8w/formResponse';
 function bind(){
+  bindRate();
   const prf=$('#prop');if(prf)prf.onsubmit=async e=>{e.preventDefault();const m=$('#prmsg').value.trim(),b=$('#prsend'),er=$('#prerr');
     if(!m){er.textContent='Escribe el mensaje antes de enviarlo.';er.hidden=false;$('#prmsg').focus();return}
     er.hidden=true;b.disabled=true;b.textContent='Enviando…';
@@ -690,6 +724,7 @@ const start=d=>{if(d&&d.players){S.players=d.players;S.avs=d.avs||S.avs;S.secret
   render()};
 h?.snapshot?.(()=>S);
 h?.ready?h.ready(start):start(h?.data??{});
+loadNotas();
 }
 </script>
 <script data-goatcounter="https://sotanodemaria.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
