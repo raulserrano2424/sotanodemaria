@@ -39,6 +39,10 @@ p{margin:0}
 .card{background:rgba(42,7,13,.82);backdrop-filter:blur(2px);border-radius:20px;padding:18px;box-shadow:inset 0 0 0 1px rgba(246,214,138,.18)}
 .row{display:flex;gap:10px}
 input[type=text]{flex:1;min-height:52px;border-radius:14px;border:2px solid rgba(246,214,138,.35);background:#3a0b14;color:var(--ink);padding:0 14px;font-size:17px}
+textarea{font:inherit;display:block;width:100%;min-height:150px;resize:vertical;border-radius:14px;border:2px solid rgba(246,214,138,.35);background:#3a0b14;color:var(--ink);padding:12px 14px;font-size:17px}
+textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.fld{display:grid;gap:6px;font-weight:700;color:var(--gold2)}
+.fld small{font-weight:500;color:var(--mute);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:flex;align-items:center;gap:6px;background:#3a0b14;border-radius:999px;padding:8px 8px 8px 14px;font-weight:600}
 .chip button{border:0;background:var(--bg2);color:var(--gold2);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px}
@@ -282,18 +286,38 @@ home(){return `
   <div class="games">
     <div class="peek r">${AV('zorro')}<button class="game" data-go="hub"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div><div><b>Jugar</b><span>Elige un juego para vuestra quedada.</span></div></button></div>
     <button class="game" data-go="follow"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.4 3.2 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5c3.4 0 5.6 3.4 4.1 6.8C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></div><div><b>Síguenos</b><span>Juegos nuevos cada semana en redes.</span></div></button>
-    <div class="peek l">${AV('pollito')}<a class="game" href="https://www.instagram.com/sotanodemaria/"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 21h6v-1.5H9zM12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="currentColor"/></svg></div><div><b>Propón un juego</b><span>Escríbenos por Instagram y lo probamos.</span></div></a></div>
+    <div class="peek l">${AV('pollito')}<button class="game" data-go="propose"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 21h6v-1.5H9zM12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="currentColor"/></svg></div><div><b>Propón un juego</b><span>Cuéntanoslo aquí y lo probamos.</span></div></button></div>
   </div>
   <div class="spacer"></div>
   <p class="hint">Guárdalo hoy, juégalo esta noche.</p>
   <p class="hint" style="margin-top:-8px"><a href="#" data-go="privacy" style="color:var(--mute)">Privacidad</a></p>`},
+propose(){return `
+  <button class="back" data-go="home">‹ Inicio</button>
+  <h2>Propón un juego</h2>
+  <p class="lead" style="text-align:left">¿Tenéis un juego que no falla? Cuéntanos cómo se juega y lo probamos.</p>
+  <form id="prop" class="card" style="display:grid;gap:16px">
+    <label class="fld"><span>Nombre <small>(opcional)</small></span><input type="text" id="prname" maxlength="60" autocomplete="off"></label>
+    <label class="fld"><span>Mensaje</span><textarea id="prmsg" maxlength="2000" required></textarea><small>Si quieres que te contestemos, deja aquí tu Instagram.</small></label>
+    <p class="hint" id="prerr" role="alert" style="color:var(--bad)" hidden></p>
+    <button class="btn" id="prsend">Enviar</button>
+  </form>`},
+proposed(){return `
+  <div class="spacer"></div>
+  <div class="center">${AV('pollito','l')}</div>
+  <h2 style="text-align:center">¡Recibido!</h2>
+  <p class="lead">Gracias por la idea. La leemos y, si nos gusta, la probamos.</p>
+  <div class="spacer"></div>
+  <button class="btn" data-go="hub">Jugar a algo</button>
+  <button class="btn ghost" data-go="propose">Proponer otro</button>
+  <button class="back" data-go="home" style="align-self:center">‹ Inicio</button>`},
 privacy(){return `
   <button class="back" data-go="home">‹ Inicio</button>
   <h2>Privacidad</h2>
   <div class="card" style="display:grid;gap:12px;font-size:16px">
-    <p>Esta web es de El Sótano de María. Aquí no hace falta registrarse, no pedimos datos personales y no usamos cookies.</p>
+    <p>Esta web es de El Sótano de María. Para jugar no hace falta registrarse ni darnos ningún dato, y no usamos cookies.</p>
     <p><b>Los nombres y los animales</b> que elegís para jugar se guardan solo en vuestro móvil, para que no tengáis que escribirlos otra vez. No nos llegan a nosotros.</p>
     <p><b>Contamos las visitas de forma anónima</b> con GoatCounter: cuántas personas entran, desde qué tipo de dispositivo y a qué juegos se juega. No sabemos quién sois ni guardamos nada que os identifique.</p>
+    <p><b>Si nos propones un juego</b>, nos llega lo que escribas (el mensaje y, si quieres, tu nombre o tu Instagram). Se guarda en un formulario de Google y solo lo usamos para leer tu idea y contestarte. Si quieres que lo borremos, dínoslo.</p>
     <p>Si tienes cualquier duda, escríbenos por Instagram a @sotanodemaria.</p>
   </div>`},
 hub(){return `
@@ -580,7 +604,13 @@ function runCount(after){
   const tick=()=>{n--;if(n>0){$('#num').textContent=n;$('#num').style.animation='none';void $('#num').offsetWidth;$('#num').style.animation='';buzz(60);timer=setTimeout(tick,900)}else{buzz([200,80,200]);after()}};
   timer=setTimeout(tick,900);
 }
+const PROP='https://docs.google.com/forms/d/e/1FAIpQLSepFxM7jbZpaYnHWh6K7mK7fw0PiP8C1eQvqc8t_NHlloBh8w/formResponse';
 function bind(){
+  const prf=$('#prop');if(prf)prf.onsubmit=async e=>{e.preventDefault();const m=$('#prmsg').value.trim(),b=$('#prsend'),er=$('#prerr');
+    if(!m){er.textContent='Escribe el mensaje antes de enviarlo.';er.hidden=false;$('#prmsg').focus();return}
+    er.hidden=true;b.disabled=true;b.textContent='Enviando…';
+    try{await fetch(PROP,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1086226243':$('#prname').value.trim(),'entry.1760282036':m})});if(prf.isConnected)go('proposed')}
+    catch(x){er.textContent='No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo.';er.hidden=false;b.disabled=false;b.textContent='Enviar'}};
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   app.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{S.game=b.dataset.game;go('info')});
   const f=$('#add');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#name').value.trim();if(v&&S.players.length<(S.game==='palabra-asesina'?20:12)&&!S.players.includes(v)){S.players.push(v);S.avs.push(null);S.picking=S.players.length-1;save();go('pick');return}render();$('#name').focus()}}
