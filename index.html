@@ -695,7 +695,7 @@ function bind(){
   const prf=$('#prop');if(prf)prf.onsubmit=async e=>{e.preventDefault();const m=$('#prmsg').value.trim(),b=$('#prsend'),er=$('#prerr');
     if(!m){er.textContent='Escribe el mensaje antes de enviarlo.';er.hidden=false;$('#prmsg').focus();return}
     er.hidden=true;b.disabled=true;b.textContent='Enviando…';
-    try{await fetch(PROP,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1086226243':$('#prname').value.trim(),'entry.1760282036':m})});if(prf.isConnected)go('proposed')}
+    try{await fetch(PROP,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1086226243':$('#prname').value.trim()||'Sin nombre','entry.1760282036':m})});if(prf.isConnected)go('proposed')}
     catch(x){er.textContent='No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo.';er.hidden=false;b.disabled=false;b.textContent='Enviar'}};
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   app.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{S.game=b.dataset.game;go('info')});
