@@ -129,47 +129,79 @@ h2+.nota{display:block;color:var(--gold2);font-weight:800;margin-top:-10px}
 </main>
 <script>
 {
-const PAIRS=[
-["¿Quién llega siempre tarde?","¿Quién tarda más en arreglarse?"],
-["¿Quién moriría primero en una peli de miedo?","¿Quién se asusta con más facilidad?"],
-["¿Quién es el último en irse de fiesta?","¿Quién tiene más peligro de fiesta?"],
-["¿Quién liga más?","¿Quién tiene más ex?"],
-["¿Quién se iría a vivir a otro país sin pensarlo?","¿Quién ha viajado más?"],
-["¿Quién está siempre con el móvil?","¿Quién contesta antes los mensajes?"],
-["¿Quién sería mejor padre o madre?","¿Quién cuida más de los demás?"],
-["¿Quién se casaría en Las Vegas?","¿Quién es más impulsivo?"],
-["¿Quién ganaría Supervivientes?","¿Quién aguanta más sin comer?"],
-["¿Quién tiene peor gusto para la música?","¿Quién pone siempre la música en las fiestas?"],
-["¿Quién es más rencoroso?","¿Quién se ha enfadado más veces con el grupo?"],
-["¿Quién miente mejor?","¿Quién sería buen político?"],
-["¿Quién ha hecho más el ridículo?","¿Quién da más vergüenza ajena?"],
-["¿Quién se gasta más dinero en tonterías?","¿Quién es más caprichoso?"],
-["¿Quién cocina mejor?","¿Quién come más?"],
-["¿Quién cambia más de trabajo?","¿Quién tiene el trabajo más raro?"],
-["¿Quién cuenta peor los chistes?","¿Quién se ríe de sus propios chistes?"],
-["¿Quién cae mejor a las madres del grupo?","¿Quién es más pelota?"],
-["¿Quién desaparece en las fiestas sin avisar?","¿Quién se va antes a casa?"],
-["¿Quién será millonario antes de los 40?","¿Quién es más ambicioso?"],
-["¿Quién se enamora más rápido?","¿Quién es más romántico?"],
-["¿Quién es más cotilla?","¿Quién se entera antes de todo?"],
-["¿Quién tiene la casa más desordenada?","¿Quién pierde más cosas?"],
-["¿Quién duerme más?","¿Quién está siempre cansado?"],
-["¿Quién haría puenting sin pensarlo?","¿Quién es más temerario?"],
-["¿Quién llora con un anuncio de la lotería?","¿Quién es más sensible?"],
-["¿Quién se pica más cuando pierde?","¿Quién es más competitivo?"],
-["¿Quién conduce peor?","¿Quién tiene más multas?"],
-["¿Quién pide siempre lo mismo en el bar?","¿Quién es más de costumbres?"],
-["¿Quién se hace más selfies?","¿Quién sube más stories?"],
-["¿Quién se pone contentillo antes?","¿Quién aguanta peor la fiesta?"],
-["¿Quién cancela más planes?","¿Quién pone más excusas para no venir?"],
-["¿Quién hace más locuras de fiesta?","¿Quién se tiraría vestido a una piscina?"],
-["¿Quién guarda mejor un secreto?","¿Quién es más reservado?"],
-["¿Quién tiene más pinta de influencer?","¿Quién se preocupa más por su imagen?"],
-["¿Quién tiene peor orientación?","¿Quién se pierde más con el GPS?"],
-["¿Quién mandaría en un apocalipsis zombi?","¿Quién organiza siempre los planes?"],
-["¿Quién tiene la afición más rara?","¿Quién es más friki?"],
-["¿Quién no sabe decir que no?","¿Quién es más buena gente?"],
-["¿Quién discute más por WhatsApp?","¿Quién manda más audios?"]
+const PREG=[
+["amor","¿Quién volvería antes con su ex?"],
+["amor","¿Quién se enamoraría del camarero esta misma noche?"],
+["amor","¿Quién tiene un ex guardado en el móvil con otro nombre?"],
+["amor","¿Quién le daría un like sin querer a una foto de 2016?"],
+["amor","¿Quién ligaría en un tanatorio?"],
+["amor","¿Quién presentaría a su ligue de dos semanas en la cena de Nochebuena?"],
+["amor","¿Quién se casaría borracho y no se divorciaría por pereza?"],
+["amor","¿Quién mandaría un «¿estás despierto?» a las cuatro de la mañana?"],
+["amor","¿Quién diría «te quiero» en la primera cita?"],
+["futuro","¿Quién es más probable que se dedique al póker profesional?"],
+["futuro","¿Quién acabaría montando una secta sin darse cuenta?"],
+["futuro","¿Quién saldría en las noticias por una tontería?"],
+["futuro","¿Quién sería concejal de fiestas de su pueblo?"],
+["futuro","¿Quién tendrá nietos y les mentirá sobre su juventud?"],
+["futuro","¿Quién acabaría viviendo en una furgoneta y diciendo que es por elección?"],
+["futuro","¿Quién escribiría un libro de autoayuda sin aplicarse ni una página?"],
+["futuro","¿Quién se haría famoso por un vídeo que no quería que saliera?"],
+["futuro","¿Quién abriría un bar y se lo bebería?"],
+["peligro","¿Quién duraría menos en la cárcel?"],
+["peligro","¿Quién caería primero en un apocalipsis zombi?"],
+["peligro","¿Quién se perdería en un Ikea?"],
+["peligro","¿Quién se pelearía con una gaviota por un bocadillo?"],
+["peligro","¿Quién pediría la hoja de reclamaciones en el infierno?"],
+["peligro","¿Quién se quedaría encerrado en el baño de una boda?"],
+["peligro","¿Quién haría enfadar a un monje budista?"],
+["peligro","¿Quién se subiría a un toro mecánico con el vaso en la mano?"],
+["peligro","¿Quién se apuntaría a un maratón sin haber corrido nunca?"],
+["dinero","¿Quién se gastaría el sueldo en un fin de semana?"],
+["dinero","¿Quién diría «mañana te hago el Bizum» y no lo haría?"],
+["dinero","¿Quién robaría las toallas del hotel?"],
+["dinero","¿Quién caería en una estafa por correo?"],
+["dinero","¿Quién compraría algo a las tres de la mañana y se le olvidaría?"],
+["dinero","¿Quién se escaquearía cuando llega la cuenta?"],
+["dinero","¿Quién vendería a un amigo por mil euros?"],
+["dinero","¿Quién se traería comida de una boda en el bolso?"],
+["dinero","¿Quién ganaría la lotería y no se lo contaría a nadie?"],
+["fiesta","¿Quién acabaría en el after con gente que no conoce?"],
+["fiesta","¿Quién lloraría en el baño de una discoteca?"],
+["fiesta","¿Quién se haría amigo del portero?"],
+["fiesta","¿Quién se iría sin despedirse y lo negaría?"],
+["fiesta","¿Quién perdería un zapato en Nochevieja?"],
+["fiesta","¿Quién le pediría al DJ una canción que ya ha sonado?"],
+["fiesta","¿Quién se liaría a hablar de política a las cinco de la mañana?"],
+["fiesta","¿Quién se despertaría en otra provincia?"],
+["fiesta","¿Quién diría «la última y me voy» y vería amanecer?"],
+["secretos","¿Quién esconde un tatuaje del que se arrepiente?"],
+["secretos","¿Quién tiene la conversación de WhatsApp más peligrosa?"],
+["secretos","¿Quién ha hablado mal de alguien de esta mesa esta semana?"],
+["secretos","¿Quién soltaría un secreto por una croqueta?"],
+["secretos","¿Quién ha fingido una llamada para escaquearse?"],
+["secretos","¿Quién tiene una cuenta falsa para cotillear?"],
+["secretos","¿Quién borraría su historial antes de dejar el móvil?"],
+["secretos","¿Quién sabe algo que no debería de otro de la mesa?"],
+["secretos","¿Quién mentiría en un polígrafo y lo pasaría?"],
+["casa","¿Quién tiene algo caducado en la nevera desde el verano?"],
+["casa","¿Quién ronca y dice que no?"],
+["casa","¿Quién habla con su planta o con su mascota como si le contestara?"],
+["casa","¿Quién tiene la silla de la ropa más alta?"],
+["casa","¿Quién se ducharía menos si nadie se enterase?"],
+["casa","¿Quién guarda tápers que no son suyos?"],
+["casa","¿Quién quemaría una ensalada?"],
+["casa","¿Quién sería el peor compañero de piso?"],
+["casa","¿Quién canta en la ducha como si estuviera en un estadio?"],
+["caracter","¿Quién se picaría jugando al parchís con un niño?"],
+["caracter","¿Quién pediría perdón a una farola?"],
+["caracter","¿Quién caería mejor a tu abuela?"],
+["caracter","¿Quién sería el malo de una telenovela?"],
+["caracter","¿Quién organizaría un viaje con una hoja de Excel?"],
+["caracter","¿Quién discutiría con el GPS?"],
+["caracter","¿Quién contaría el final de la serie sin querer?"],
+["caracter","¿Quién tardaría más en elegir en la carta para pedir lo de siempre?"],
+["caracter","¿Quién convencería a la policía de que no ha sido él?"]
 ];
 const EY=(x,y,r=4.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2a0a10"/><circle cx="${x+1.5}" cy="${y-1.5}" r="${r/3}" fill="#fff"/>`;
 const AVATARS=[
@@ -194,10 +226,10 @@ const AV=(id,cls='')=>{const a=AVATARS.find(x=>x.id===id)||AVATARS[0];return `<s
 
 const WOLF='<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><path d="M10 8 L24 22 L40 22 L54 8 L52 32 C52 46 42 56 32 58 C22 56 12 46 12 32Z" fill="currentColor"/><circle cx="24" cy="34" r="3.5" fill="#6d1a2a"/><circle cx="40" cy="34" r="3.5" fill="#6d1a2a"/><path d="M28 46 L32 50 L36 46Z" fill="#6d1a2a"/></svg>';
 const GAMES=[
-{id:'a-la-de-tres',hidden:true,name:'A la de tres',icon:'3',tag:'Impostor con preguntas. A la de tres, todos señaláis.',video:null,min:4,start:'Repartir preguntas',
+{id:'a-la-de-tres',name:'A la de tres',icon:'3',tag:'El impostor que no sabe que es el impostor.',video:null,min:4,start:'Repartir preguntas',
  lead:'Todos tienen la misma pregunta sobre la gente de la mesa. Todos menos uno. A la de tres, señaláis. ¿Quién tenía la otra?',
- rules:['Apuntad los nombres. De 4 a 12 personas.','Pasaos el móvil: cada uno ve su pregunta en secreto. Siempre va sobre la gente de la mesa.','Uno tiene una pregunta parecida pero distinta: es el impostor.','Dejad el móvil en el centro. A la de tres, todos señaláis a la vez a quien responde a vuestra pregunta.','Se descubre la pregunta buena. Cada uno explica por qué ha señalado a quien ha señalado.','A la de tres otra vez, señaláis a quien creéis que es el impostor. Si lo pilláis, gana el grupo.'],
- hint:'Si el impostor no sabe que lo es, cualquiera puede dudar de sí mismo.'},
+ rules:['Apuntad los nombres. De 4 a 12 personas.','Pasaos el móvil: cada uno ve su pregunta en secreto. Siempre va sobre la gente de la mesa.','Uno tiene una pregunta que no tiene nada que ver: es el impostor, y todavía no lo sabe.','Dejad el móvil en el centro. A la de tres, todos señaláis a la vez a quien responde a vuestra pregunta.','Se descubre la pregunta buena. Cada uno explica por qué ha señalado a quien ha señalado, y al impostor le toca inventarse algo.','A la de tres otra vez, señaláis a quien creéis que es el impostor. Si lo pilláis, gana el grupo.'],
+ hint:'Sin moderador: el móvil reparte las preguntas y jugáis todos.'},
 {id:'impostor-lobo',name:'Impostor Lobo',icon:WOLF,tag:'El impostor de siempre, pero con los hombres lobo.',video:null,min:5,start:'Elegir personajes',
  lead:'Una sola noche de hombres lobo y, al amanecer, un impostor de los de siempre. Los lobos son los impostores… y saben quién es el otro.',
  rules:['Apuntad los nombres. De 5 a 12 personas. El móvil hace de narrador.','Elegid los personajes: los lobos son obligatorios y el resto (vidente, Cupido, cazador, ladrón, tonto del pueblo) los ponéis si queréis.','La noche: pasaos el móvil y cada uno ve su carta en secreto y hace lo suyo. Esta noche nadie muere.','Amanece: volvéis a pasar el móvil y cada uno ve la palabra. Los lobos, según hayáis elegido, no tienen palabra o tienen solo una pista lejana.','Por turnos, cada uno dice una palabra relacionada con la suya. Debatid y votad a quién echáis. Los enamorados no pueden votarse entre ellos.','Si echáis a un lobo, tiene una última oportunidad: si adivina la palabra del pueblo, ganan los lobos.','El pueblo gana si echa a los dos lobos. Los lobos ganan si adivinan la palabra o si llegan a ser tantos como el resto.'],
@@ -302,13 +334,13 @@ function lbCheck(){const L=S.lb;const wl=L.roles.filter((r,j)=>r==='lobo'&&L.ali
   if(wl>=ot){L.win='lobos';L.why='Los lobos ya son tantos como el resto';go('lbend');return}
   L.day++;go('lbday')}
 function newRound(){if(S.round==null||S.view==='setup')track('a-la-de-tres','A la de tres');S.avs=S.avs.map(x=>x||freeAv());save();
-  if(S.used.length>=PAIRS.length)S.used=[];
-  let i;do{i=Math.random()*PAIRS.length|0}while(S.used.includes(i));
-  S.used.push(i);
+  // dos preguntas sin repetir y de temas distintos: que no tengan nada que ver
+  if(PREG.filter((q,j)=>!S.used.includes(j)).length<PREG.length/3)S.used=[];
+  const libres=shuffle([...PREG.keys()].filter(j=>!S.used.includes(j)));const i=libres[0],i2=libres.find(j=>PREG[j][0]!==PREG[i][0]);
+  S.used.push(i,i2);
   const n=S.players.length;const k=S.two&&n>=7?2:1;
   const imps=shuffle([...Array(n).keys()]).slice(0,k);
-  const flip=Math.random()<.5;
-  const [a,b]=flip?[PAIRS[i][1],PAIRS[i][0]]:PAIRS[i];
+  const a=PREG[i][1],b=PREG[i2][1];
   S.round={real:a,fake:b,imps,turn:0,shown:false,order:shuffle([...Array(n).keys()]),stage:0,voted:null};
   go('pass');
 }
@@ -392,7 +424,7 @@ setup(){const n=S.players.length;return `
   ${S.game==='palabra-asesina'?`<div class="card"><label class="opt"><span>Modo chupito<small>Nadie queda fuera: quien diga la palabra bebe y suma punto quien se la ha hecho decir.</small></span><span class="sw"><input type="checkbox" id="pashot" ${S.pashot?'checked':''}><span></span></span></label></div>`:''}
   ${S.game==='injusticia-divina'?`<div class="card"><label class="opt"><span>Hay familia delante<small>Quita las cartas de sexo y de ex.</small></span><span class="sw"><input type="checkbox" id="ijfam" ${S.ijfam?'checked':''}><span></span></span></label></div>`:''}
   ${S.game!=='a-la-de-tres'?'':`<div class="card">
-    <label class="opt"><span>El impostor no sabe que lo es<small>Nadie sabe si tiene la pregunta buena.</small></span><span class="sw"><input type="checkbox" id="secret" ${S.secret?'checked':''}><span></span></span></label>
+    <label class="opt"><span>El impostor no sabe que lo es<small>Se entera al leerse la pregunta buena.</small></span><span class="sw"><input type="checkbox" id="secret" ${S.secret?'checked':''}><span></span></span></label>
     <label class="opt"><span>Modo previa<small>Si pilláis al impostor, bebe. Si se libra, reparte.</small></span><span class="sw"><input type="checkbox" id="previa" ${S.previa?'checked':''}><span></span></span></label>
     <label class="opt"><span>Dos impostores<small>Solo con 7 personas o más.</small></span><span class="sw"><input type="checkbox" id="two" ${S.two?'checked':''}><span></span></span></label>
   </div>`}
